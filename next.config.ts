@@ -81,4 +81,28 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig, { devBundleServerPackages: false });
+const payloadConfig = withPayload(nextConfig, { devBundleServerPackages: false });
+
+/**
+ * withPayload מוסיף לכל הנתיבים (`/:path*`) את הכותרות Accept-CH / Critical-CH / Vary על
+ * Sec-CH-Prefers-Color-Scheme (לערכת הנושא של פאנל הניהול). `Critical-CH` גורם לדפדפן להפעיל מחדש
+ * את הבקשה עם ה-hint, ובדפדפנים שלא שולחים אותו זה נגמר ב-ERR_TOO_MANY_ACCEPT_CH_RESTARTS והאתר
+ * לא נטען. הפאנל עובד בלי ה-hint (ערכת הנושא נשמרת ב-cookie), לכן מסירים את הכותרות האלה.
+ */
+const isColorSchemeHint = (h: { key: string; value: string }) => {
+  const key = h.key.toLowerCase();
+  return (
+    key === "accept-ch" ||
+    key === "critical-ch" ||
+    (key === "vary" && h.value.includes("Sec-CH-Prefers-Color-Scheme"))
+  );
+};
+
+const withoutClientHints = async () => {
+  const rules = (await payloadConfig.headers?.()) ?? [];
+  return rules
+    .map((rule) => ({ ...rule, headers: rule.headers.filter((h) => !isColorSchemeHint(h)) }))
+    .filter((rule) => rule.headers.length > 0);
+};
+
+export default { ...payloadConfig, headers: withoutClientHints } satisfies NextConfig;

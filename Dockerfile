@@ -9,8 +9,8 @@ ARG NODE_VERSION=22.23.5
 
 # ── deps: התקנה דטרמיניסטית לפי package-lock ─────────────────────────
 FROM node:${NODE_VERSION}-bookworm-slim AS deps
-# openssl: דרוש למנוע של Prisma. ca-certificates: חיבורי TLS (Neon, GCS).
-RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
+# openssl: דרוש למנוע של Prisma. ca-certificates: חיבורי TLS (Neon, GCS). zip: wp-plugin/build.mjs (בונה את ה-ZIP של התוסף בבילד).
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates zip \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json ./
