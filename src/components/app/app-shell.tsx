@@ -34,11 +34,11 @@ export function AppShell({
         />
       </aside>
 
-      <div className="flex min-h-screen flex-col lg:ps-60">
+      <div className="flex min-h-screen min-w-0 flex-col lg:ps-60">
         <AppTopbar siteName={siteName} user={user} />
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[var(--container-site)] flex-1 px-4 py-6 lg:px-8 lg:py-10"
+          className="mx-auto w-full max-w-[var(--container-site)] min-w-0 flex-1 px-4 py-6 lg:px-8 lg:py-10"
         >
           {children}
         </main>

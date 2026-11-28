@@ -70,11 +70,18 @@
   html {
     background: var(--color-background);
     color: var(--color-on-surface);
+    /* מובייל (iOS Safari): אלמנט שחורג מעט מרוחב המסך גורם לדף "לזוז" הצידה תוך כדי גלילה אנכית.
+       clip מונע גלילה אופקית של המסמך בלי ליצור scroll container (לא שובר position: sticky).
+       השורה הראשונה = fallback לדפדפנים ישנים שלא תומכים ב-clip. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     overflow-wrap: break-word;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   /* טקסט חופשי (בריפים, הודעות, תיאורים, ביו, כרטיסים): מחרוזת ארוכה בלי רווחים
