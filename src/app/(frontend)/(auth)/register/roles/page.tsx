@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { AuthProgress } from "@/components/auth/auth-progress";
 import { RoleSelection } from "@/components/auth/role-selection";
 import { HelpIcon, BellIcon } from "@/components/marketing/icons";
@@ -15,7 +14,8 @@ export const metadata: Metadata = {
 
 export default async function RegisterRolesPage() {
   const user = await requireRegistrationUser();
-  if (user.status === "ACTIVE") redirect("/dashboard");
+  // requireRegistrationUser כבר מפנה ל-/dashboard למי שסיים הרשמה (ACTIVE + אישר תנאים + יש תפקידים).
+  // בדיקת status בלבד כאן יצרה לולאת הפניות (/dashboard ↔ /register/roles) ל-ACTIVE בלי אישור תנאים.
 
   const [data, shell] = await Promise.all([getRegisterRolesData(), getShellData()]);
 

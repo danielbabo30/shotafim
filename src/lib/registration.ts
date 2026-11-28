@@ -57,7 +57,9 @@ export async function requireRegistrationUser(): Promise<RegistrationUser> {
 
   // משתמש שסיים הרשמה (ACTIVE + אישר תנאים + יש תפקידים) לא יכול לשנות תפקידים/פרופילים
   // דרך server actions של ההרשמה — ההגנה כאן ולא רק בדפים.
-  if (user.status === "ACTIVE" && user.termsAcceptedAt != null && user.roles.length > 0) {
+  // אדמין פלטפורמה פטור מאישור תנאים (ראה requireActiveUser) — אחרת נוצרת לולאת הפניות.
+  const termsOk = user.termsAcceptedAt != null || user.roles.includes("ADMIN");
+  if (user.status === "ACTIVE" && termsOk && user.roles.length > 0) {
     redirect("/dashboard");
   }
 

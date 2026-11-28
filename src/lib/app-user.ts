@@ -60,8 +60,12 @@ export const requireActiveUser = cache(async (): Promise<AppUser> => {
   }
 
   const roleKeys = sortRoleKeys(dbUser.roles.map(roleKeyFromUserRole));
+  // אדמין פלטפורמה (נוצר ע"י scripts/create-admin.mjs) לא נדרש לאשר תנאי שימוש של משתמשי קצה.
+  const isAdmin = dbUser.roles.includes("ADMIN");
   const onboardingDone =
-    dbUser.status === "ACTIVE" && roleKeys.length > 0 && dbUser.termsAcceptedAt != null;
+    dbUser.status === "ACTIVE" &&
+    roleKeys.length > 0 &&
+    (dbUser.termsAcceptedAt != null || isAdmin);
 
   if (!onboardingDone) {
     redirect("/register/roles");

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 export default async function RegisterProfilePage() {
   const user = await requireRegistrationUser();
-  if (user.status === "ACTIVE") redirect("/dashboard");
+  // requireRegistrationUser כבר מפנה ל-/dashboard למי שסיים הרשמה (ACTIVE + אישר תנאים + יש תפקידים).
+  // בדיקת status בלבד כאן יצרה לולאת הפניות (/dashboard ↔ /register/roles) ל-ACTIVE בלי אישור תנאים.
   if (user.roleKeys.length === 0) redirect("/register/roles");
 
   const [cities, brandCategories, creatorCategories] = await Promise.all([
