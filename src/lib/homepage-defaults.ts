@@ -7,11 +7,11 @@ import type { Homepage } from "@/payload-types";
  */
 
 export const DEFAULT_HOMEPAGE_HERO: Homepage["hero"] = {
-  badge: "רשת פרסום פרימיום",
-  headingLead: "איפה שיוצרים, עסקים ו",
-  headingHighlight: "שטחי פרסום פרימיום",
-  headingTail: "מתחברים",
-  body: "מרקטפלייס בעל ביצועים גבוהים שתוכנן לשותפויות שקופות. הבטיחו את הקמפיינים שלכם עם הגנת ארנק נאמנות מבוססת אבני דרך ואנליטיקת קהל מאומתת.",
+  badge: "עסקים. יוצרים. שטחי פרסום.",
+  headingLead: "פרסום שאפשר למדוד.",
+  headingHighlight: "שותפים שאפשר לסמוך עליהם.",
+  headingTail: "",
+  body: "מקום אחד שבו עסקים מוצאים יוצרים ושטחי פרסום, סוגרים הסכם ברור ורואים מה הקמפיין באמת הביא. בלי ניחושים ובלי מרדף.",
   primaryCta: { label: "אני רוצה לפרסם", href: "/solutions/brands" },
   secondaryCta: { label: "יש לי קהל או שטח", href: "/solutions/creators" },
 };
@@ -22,17 +22,17 @@ export const DEFAULT_HOMEPAGE_STATS: NonNullable<Homepage["stats"]> = [
   { value: "₪50M+", label: "נפח מאובטח בארנק נאמנות" },
 ];
 
-export const DEFAULT_HOMEPAGE_ROLES_HEADING = "תוכנן לכל שותף";
+export const DEFAULT_HOMEPAGE_ROLES_HEADING = "שלושה צדדים. מערכת אחת.";
 export const DEFAULT_HOMEPAGE_ROLES_SUBHEADING =
-  "תהליכי עבודה חלקים המותאמים לתפקיד שלכם באקוסיסטם, עם כלי ניהול מתקדמים.";
+  "לכל תפקיד יש מסלול משלו, וכולם עובדים על אותם נתונים.";
 
 export const DEFAULT_HOMEPAGE_BRAND_CARD: Homepage["brandCard"] = {
   title: "למותגים",
-  body: "גשו לנתוני קהל מאומתים, גלו שטחי פרסום פרימיום, ונהלו קמפיינים מרובים מלוח בקרה מרכזי אחד.",
+  body: "מצאו יוצרים ושטחי פרסום לפי נתוני קהל אמיתיים, נהלו את כל הקמפיינים במקום אחד, וראו כמה מכירות כל אחד הביא.",
   features: [
     { text: "סינון מתקדם מבוסס AI" },
     { text: "ניהול קמפיינים בכמות גדולה" },
-    { text: "מעקב אחר החזר השקעה (ROI)" },
+    { text: "מעקב מכירות והחזר השקעה" },
     { text: "דוחות מותאמים אישית" },
   ],
   cta: { label: "גלו כלי מותג", href: "/solutions/brands" },
@@ -41,26 +41,26 @@ export const DEFAULT_HOMEPAGE_BRAND_CARD: Homepage["brandCard"] = {
 export const DEFAULT_HOMEPAGE_INFLUENCER_CARD: Homepage["influencerCard"] = {
   badge: "פופולרי",
   title: "למשפיענים",
-  body: "הפיקו רווחים מהקהל שלכם בביטחון. התחברו למותגים בדוקים והבטיחו אבטחת תשלום.",
+  body: "הקהל שלכם שווה כסף. קבלו הצעות ממותגים אמיתיים, סגרו תנאים בכתב, ותעבדו בלי לרדוף אחרי תשלום.",
   features: [
     { text: "הצעות מותג מאומתות" },
     { text: "תשלומים מובטחים" },
-    { text: "בונה ערכת מדיה" },
+    { text: "כרטיס ביקור דיגיטלי עם הנתונים שלכם" },
   ],
   cta: { label: "קליטת יוצרים", href: "/solutions/creators" },
 };
 
 export const DEFAULT_HOMEPAGE_SPACE_CARD: Homepage["spaceCard"] = {
   title: "לבעלי שטחים",
-  body: "רשמו שלטי חוצות דיגיטליים, משבצות ניוזלטר, או חללים פיזיים. נהלו מלאי והזמנות בצורה חלקה עם מערכת התמחור הדינמית שלנו.",
+  body: "שלט, מסך, ניוזלטר או חלל פיזי? הוסיפו אותו פעם אחת, קבעו מחיר, וקבלו הזמנות בלי כפילויות ובלי טלפונים.",
   tags: [{ text: "ניהול מלאי" }, { text: "תמחור דינמי" }],
   cta: { label: "רשמו שטח", href: "/solutions/ad-spaces" },
 };
 
 export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
-  headingLead: "ארנק נאמנות מאובטח",
-  headingHighlight: "ותהליך עבודה חלק",
-  body: "מערכת ארנק הנאמנות שלנו המבוססת על אבני דרך מבטיחה שכספים מוגנים ומשוחררים רק כאשר תוצרי הביצוע המוסכמים מתקיימים. שקיפות מלאה.",
+  headingLead: "הכסף נשאר מוגן",
+  headingHighlight: "עד שהעבודה נמסרה",
+  body: "ארנק הנאמנות משחרר תשלום רק כשהתוצר המוסכם התקבל ואושר. כל שלב גלוי לשני הצדדים.",
   steps: [
     {
       title: "הסכם והפקדה",
@@ -80,7 +80,7 @@ export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
 export const DEFAULT_HOMEPAGE_ARTICLES: Homepage["articles"] = {
   enabled: true,
   heading: "מהבלוג שלנו",
-  subheading: "תובנות, מדריכים וחדשות על שיווק מבוסס תוצאות, ארנקי נאמנות וניהול קמפיינים שקוף.",
+  subheading: "מדריכים קצרים על שיווק מבוסס תוצאות, עבודה עם יוצרים וניהול קמפיינים.",
   ctaLabel: "לכל המאמרים",
   ctaHref: "/resources/blog",
 };
