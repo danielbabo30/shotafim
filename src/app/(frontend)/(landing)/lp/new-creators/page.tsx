@@ -27,7 +27,6 @@ export default function NewCreatorsLandingPage() {
   return (
     <>
       <LandingHero
-        badge="למשפיענית בתחילת הדרך"
         headingLead="התחלת ליצור?"
         headingHighlight="הגיע הזמן שעסקים ימצאו אותך."
         body="פרופיל יוצרת חינם, כרטיס ביקור דיגיטלי עם הנתונים שלך והצעות מעסקים אמיתיים. הכול במקום אחד, בלי הודעות קרות ובלי לנחש כמה לבקש."

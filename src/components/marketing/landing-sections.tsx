@@ -16,7 +16,7 @@ export function LandingHero({
   note,
   children,
 }: {
-  badge: string;
+  badge?: string;
   headingLead: string;
   headingHighlight: string;
   body: string;
@@ -31,10 +31,12 @@ export function LandingHero({
       <div className="bg-primary/10 absolute -end-40 -top-40 -z-10 size-96 rounded-full blur-3xl" />
       <Container className="grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div className="flex flex-col items-start gap-6">
-          <span className="bg-surface-container text-primary border-primary-fixed shadow-ambient-sm inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold">
-            <VerifiedIcon className="size-4" />
-            {badge}
-          </span>
+          {badge && (
+            <span className="bg-surface-container text-primary border-primary-fixed shadow-ambient-sm inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold">
+              <VerifiedIcon className="size-4" />
+              {badge}
+            </span>
+          )}
           <h1 className="text-4xl leading-tight font-bold text-balance sm:text-5xl">
             {headingLead}{" "}
             <span className="from-primary to-primary-container bg-gradient-to-l bg-clip-text text-transparent">
