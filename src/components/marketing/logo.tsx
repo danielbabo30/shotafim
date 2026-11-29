@@ -20,11 +20,11 @@ export function Logo({
   siteName: string;
   logo: LogoImage | null;
   className?: string;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /** יעד הקישור — באזור האישי: /dashboard */
   href?: string;
 }) {
-  const h = size === "sm" ? 28 : 36;
+  const h = size === "lg" ? 44 : size === "sm" ? 28 : 36;
   const ratio = logo?.width && logo?.height ? logo.width / logo.height : 4;
 
   return (

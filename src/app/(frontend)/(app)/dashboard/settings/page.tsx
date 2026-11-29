@@ -104,7 +104,10 @@ export default async function SettingsPage({
         <section className="flex flex-col gap-4">
           <h2 className="text-on-surface text-lg font-bold">פרופיל מפרסם</h2>
           <BrandForm brand={data.brand} categories={brandCategories} />
-          <BrandChannels connections={data.brand.socialConnections} />
+          <BrandChannels
+            connections={data.brand.socialConnections}
+            socialLinks={data.brand.socialLinks}
+          />
         </section>
       )}
 

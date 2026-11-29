@@ -26,7 +26,7 @@ export function BrandForm({
   const errs = state?.status === "error" ? (state.fieldErrors ?? {}) : {};
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-6">
+    <form id="brand-form" action={formAction} noValidate className="flex flex-col gap-6">
       <FormAlert state={state} />
 
       <SectionCard title="פרטי המותג">
@@ -73,41 +73,6 @@ export function BrandForm({
             defaultSelected={brand.categorySlugs}
             error={errs.categories}
           />
-        </div>
-      </SectionCard>
-
-      <SectionCard title="נוכחות דיגיטלית">
-        <div className="grid gap-5 sm:grid-cols-3">
-          <Field label="אינסטגרם">
-            <input
-              name="instagram"
-              type="text"
-              dir="ltr"
-              defaultValue={brand.socialLinks.instagram}
-              placeholder="brand_ig"
-              className={`${fieldClass} text-start`}
-            />
-          </Field>
-          <Field label="טיקטוק">
-            <input
-              name="tiktok"
-              type="text"
-              dir="ltr"
-              defaultValue={brand.socialLinks.tiktok}
-              placeholder="brand_tt"
-              className={`${fieldClass} text-start`}
-            />
-          </Field>
-          <Field label="פייסבוק">
-            <input
-              name="facebook"
-              type="text"
-              dir="ltr"
-              defaultValue={brand.socialLinks.facebook}
-              placeholder="brand.page"
-              className={`${fieldClass} text-start`}
-            />
-          </Field>
         </div>
       </SectionCard>
 

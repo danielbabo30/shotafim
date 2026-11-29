@@ -39,10 +39,10 @@ export function SidebarContent({
               <Image
                 src={logo.url}
                 alt={logo.alt || siteName}
-                width={Math.round(36 * (logo.width && logo.height ? logo.width / logo.height : 4))}
-                height={36}
+                width={Math.round(52 * (logo.width && logo.height ? logo.width / logo.height : 4))}
+                height={52}
                 className="w-auto"
-                style={{ height: 36 }}
+                style={{ height: 52 }}
               />
               <span className="text-on-surface-variant text-xs">{role.tagline}</span>
             </span>

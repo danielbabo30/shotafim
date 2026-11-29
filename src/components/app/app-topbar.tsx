@@ -27,7 +27,7 @@ export function AppTopbar({
             activeRole={user.activeRole}
             showPayments={arePaymentsEnabled()}
           />
-          <Logo siteName={siteName} logo={logo} size="sm" href="/dashboard" className="lg:hidden" />
+          <Logo siteName={siteName} logo={logo} size="lg" href="/dashboard" className="lg:hidden" />
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
