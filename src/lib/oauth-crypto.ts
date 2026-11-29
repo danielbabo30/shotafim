@@ -1,5 +1,11 @@
 import "server-only";
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHmac,
+  randomBytes,
+  timingSafeEqual,
+} from "node:crypto";
 import { env } from "@/env";
 
 /**
@@ -42,4 +48,16 @@ export function decryptOAuthToken(stored: string): string {
     decipher.update(Buffer.from(dataB64, "base64")),
     decipher.final(),
   ]).toString("utf8");
+}
+
+/** חתימת HMAC-SHA256 (hex) על מחרוזת — לחתימת עוגיית ה-state של זרימת החיבור (ראה connect-target.ts). */
+export function signOAuthPayload(payload: string): string {
+  return createHmac("sha256", secretKey()).update(payload).digest("hex");
+}
+
+/** אימות חתימה בזמן קבוע */
+export function verifyOAuthPayload(payload: string, signature: string): boolean {
+  const expected = Buffer.from(signOAuthPayload(payload), "hex");
+  const given = Buffer.from(signature, "hex");
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }

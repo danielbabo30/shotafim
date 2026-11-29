@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import type { SocialPlatform } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -85,6 +86,15 @@ export type BusinessDetailLocation = {
   isPrimary: boolean;
 };
 
+/** ערוץ מחובר שהעסק בחר להציג לאחרים (isPublic=true). רק שדות תצוגה — בלי טוקנים/מזהי חשבון. */
+export type BusinessPublicChannel = {
+  id: string;
+  platform: SocialPlatform;
+  handle: string;
+  channelUrl: string;
+  followersCount: number;
+};
+
 export type BusinessDetail = {
   id: string;
   /** מזהה ה-User הבעלים — לפתיחת שיחה / שאילתת ביקורות. לא מוצג ישירות. */
@@ -94,6 +104,7 @@ export type BusinessDetail = {
   logoUrl: string | null;
   websiteUrl: string | null;
   socialLinks: BusinessDetailSocialLinks;
+  publicChannels: BusinessPublicChannel[];
   categorySlugs: string[];
   locations: BusinessDetailLocation[];
 };
@@ -139,6 +150,18 @@ export const getBusinessDetail = cache(
         logoUrl: true,
         websiteUrl: true,
         socialLinks: true,
+        // רק ערוצים שהעסק בחר להציג; select מפורש — לעולם לא oauthRefreshTokenEnc
+        channels: {
+          where: { isPublic: true },
+          orderBy: { createdAt: "asc" },
+          select: {
+            id: true,
+            platform: true,
+            handle: true,
+            channelUrl: true,
+            followersCount: true,
+          },
+        },
         categories: { select: { categorySlug: true } },
         locations: {
           select: { id: true, name: true, cityId: true, address: true, isPrimary: true },
@@ -172,6 +195,7 @@ export const getBusinessDetail = cache(
         logoUrl: row.logoUrl,
         websiteUrl: row.websiteUrl,
         socialLinks: isSocialLinks(row.socialLinks) ? row.socialLinks : {},
+        publicChannels: row.channels,
         categorySlugs: row.categories.map((c) => c.categorySlug),
         locations: row.locations,
       },

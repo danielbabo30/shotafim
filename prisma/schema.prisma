@@ -530,9 +530,54 @@ model BusinessProfile {
   campaigns    Campaign[]
   contracts    Contract[]
   trackedSites TrackedSite[]
+  channels       BusinessChannel[]
+  socialConsents BusinessSocialConsent[]
 
   @@index([verificationStatus])
   @@index([status])
+}
+
+/// הסכמת העסק (מפרסם) להעברת נתונים מרשת חברתית — חובה לפני חיבור OAuth.
+/// אותו דפוס כמו CreatorSocialConsent: נשמרת גם אחרי ניתוק (רשומה משפטית).
+model BusinessSocialConsent {
+  id          String         @id @default(cuid())
+  businessId  String
+  platform    SocialPlatform
+  consentedAt DateTime       @default(now())
+  ipAddress   String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  business BusinessProfile @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, platform])
+  @@index([businessId])
+}
+
+/// ערוצי הסושיאל המחוברים (OAuth) של העסק. isPublic=false כברירת מחדל — העסק מפעיל בעצמו
+/// את התצוגה לאחרים. הטוקן המוצפן לעולם לא נחשף לצד שלישי.
+model BusinessChannel {
+  id                String         @id @default(cuid())
+  businessId        String
+  platform          SocialPlatform
+  handle            String
+  channelUrl        String
+  followersCount    Int            @default(0)
+  isChannelVerified Boolean        @default(false)
+  isPublic          Boolean        @default(false)
+  lastSyncedAt      DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  externalAccountId    String?
+  oauthRefreshTokenEnc String? // AES-256-GCM — src/lib/oauth-crypto.ts
+  oauthScope           String?
+  oauthTokenUpdatedAt  DateTime?
+
+  business BusinessProfile @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, platform])
+  @@index([businessId])
 }
 
 /// סניפי העסק — רק לעסקים פיזיים או היברידיים.

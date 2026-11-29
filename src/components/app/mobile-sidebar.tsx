@@ -4,15 +4,18 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MenuIcon, CloseIcon } from "@/components/marketing/icons";
 import { SidebarContent } from "@/components/app/sidebar-content";
+import type { LogoImage } from "@/components/marketing/logo";
 import type { RoleKey } from "@/lib/app-nav";
 
 /** מגירת ניווט למובייל — כפתור ההפעלה בטופ-בר + פאנל נשלף */
 export function MobileSidebar({
   siteName,
+  logo = null,
   activeRole,
   showPayments = true,
 }: {
   siteName: string;
+  logo?: LogoImage | null;
   activeRole: RoleKey;
   showPayments?: boolean;
 }) {
@@ -44,6 +47,7 @@ export function MobileSidebar({
         <div className="min-h-0 flex-1">
           <SidebarContent
             siteName={siteName}
+            logo={logo}
             activeRole={activeRole}
             showPayments={showPayments}
             onNavigate={() => setOpen(false)}

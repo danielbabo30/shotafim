@@ -28,6 +28,14 @@ const socialLabels: { key: "instagram" | "tiktok" | "facebook"; label: string }[
   { key: "facebook", label: "פייסבוק" },
 ];
 
+const platformLabel: Record<string, string> = {
+  INSTAGRAM: "אינסטגרם",
+  TIKTOK: "טיקטוק",
+  YOUTUBE: "יוטיוב",
+  FACEBOOK: "פייסבוק",
+  LINKEDIN: "לינקדאין",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -158,6 +166,36 @@ export default async function BusinessDetailPage({
           {business.description}
         </p>
       </div>
+
+      {business.publicChannels.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-on-surface text-xl font-bold">ערוצים מחוברים</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {business.publicChannels.map((ch) => (
+              <div
+                key={ch.id}
+                className="border-outline-variant bg-surface-lowest flex flex-col gap-1 rounded-lg border p-4"
+              >
+                <p className="text-on-surface-variant text-xs font-semibold">
+                  {platformLabel[ch.platform] ?? ch.platform}
+                </p>
+                <a
+                  href={ch.channelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  dir="auto"
+                  className="text-on-surface hover:text-primary truncate text-sm font-semibold"
+                >
+                  {ch.handle}
+                </a>
+                <p className="text-on-surface-variant text-sm">
+                  {ch.followersCount.toLocaleString("he-IL")} עוקבים
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {business.locations.length > 0 && (
         <section className="flex flex-col gap-4">

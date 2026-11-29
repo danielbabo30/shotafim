@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NavLink } from "@/components/app/nav-link";
 import { NavIcon } from "@/components/app/nav-icon";
 import { LogoutIcon } from "@/components/marketing/icons";
 import { signOutAction } from "@/lib/actions/app-actions";
+import type { LogoImage } from "@/components/marketing/logo";
 import { FOOTER_NAV, ROLE_META, type RoleKey } from "@/lib/app-nav";
 
 /**
@@ -11,11 +13,14 @@ import { FOOTER_NAV, ROLE_META, type RoleKey } from "@/lib/app-nav";
  */
 export function SidebarContent({
   siteName,
+  logo = null,
   activeRole,
   onNavigate,
   showPayments = true,
 }: {
   siteName: string;
+  /** לוגו האתר מה-CMS; בלעדיו — האות הראשונה של שם האתר */
+  logo?: LogoImage | null;
   activeRole: RoleKey;
   /** נמסר רק מהמגירה במובייל — לסגירה בעת ניווט */
   onNavigate?: () => void;
@@ -29,13 +34,29 @@ export function SidebarContent({
       {/* זהות + CTA */}
       <div className="border-outline-variant flex flex-col gap-4 border-b p-4">
         <Link href="/dashboard" onClick={onNavigate} className="flex items-center gap-3">
-          <span className="bg-primary text-on-primary font-display grid size-10 place-items-center rounded-lg text-lg font-bold">
-            {siteName.charAt(0)}
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-on-surface font-display text-base font-bold">{siteName}</span>
-            <span className="text-on-surface-variant text-xs">{role.tagline}</span>
-          </span>
+          {logo?.url ? (
+            <span className="flex flex-col gap-1 leading-tight">
+              <Image
+                src={logo.url}
+                alt={logo.alt || siteName}
+                width={Math.round(36 * (logo.width && logo.height ? logo.width / logo.height : 4))}
+                height={36}
+                className="w-auto"
+                style={{ height: 36 }}
+              />
+              <span className="text-on-surface-variant text-xs">{role.tagline}</span>
+            </span>
+          ) : (
+            <>
+              <span className="bg-primary text-on-primary font-display grid size-10 place-items-center rounded-lg text-lg font-bold">
+                {siteName.charAt(0)}
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-on-surface font-display text-base font-bold">{siteName}</span>
+                <span className="text-on-surface-variant text-xs">{role.tagline}</span>
+              </span>
+            </>
+          )}
         </Link>
 
         {role.cta && (

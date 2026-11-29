@@ -537,6 +537,105 @@ export async function recordSocialConsent(formData: FormData): Promise<void> {
   revalidatePath("/register/complete");
 }
 
+/* ─────────────────────────── ערוצי עסק (BusinessChannel) ─────────────────────────── */
+
+/** מזהה העסק של המשתמש המחובר — רק למי שיש לו תפקיד brand ופרופיל עסק פעיל (אחרת null). */
+async function resolveBusinessId(
+  user: Awaited<ReturnType<typeof requireActiveUser>>,
+): Promise<string | null> {
+  if (!user.roleKeys.includes("brand")) return null;
+  const business = await prisma.businessProfile.findFirst({
+    where: { userId: user.id, deletedAt: null },
+    select: { id: true },
+  });
+  return business?.id ?? null;
+}
+
+/** הסכמת העסק להעברת נתונים מרשת חברתית — חובה לפני חיבור OAuth (אותו דפוס כמו recordSocialConsent). */
+export async function recordBusinessSocialConsent(formData: FormData): Promise<void> {
+  const user = await requireActiveUser();
+  const businessId = await resolveBusinessId(user);
+  if (!businessId) return;
+  if (await isRateLimited("business-social:consent", 30, 600, user.id)) return;
+
+  const parsed = consentPlatformSchema.safeParse(formData.get("platform"));
+  if (!parsed.success) return;
+
+  const platforms: SocialPlatform[] =
+    parsed.data === "FACEBOOK" || parsed.data === "INSTAGRAM"
+      ? ["FACEBOOK", "INSTAGRAM"]
+      : [parsed.data];
+
+  const ipAddress = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+
+  await prisma.$transaction(
+    platforms.map((platform) =>
+      prisma.businessSocialConsent.upsert({
+        where: { businessId_platform: { businessId, platform } },
+        create: { businessId, platform, ipAddress },
+        update: { ipAddress },
+      }),
+    ),
+  );
+
+  revalidatePath(REVALIDATE_PATH);
+}
+
+/** ניתוק ערוץ עסק — מוודא שהערוץ שייך לעסק של המשתמש (אחרת לא עושה כלום). */
+export async function deleteBusinessChannel(formData: FormData): Promise<void> {
+  const user = await requireActiveUser();
+  const businessId = await resolveBusinessId(user);
+  if (!businessId) return;
+
+  const channelId = String(formData.get("channelId") ?? "");
+  if (!channelId) return;
+
+  const existing = await prisma.businessChannel.findFirst({
+    where: { id: channelId, businessId },
+    select: { id: true, platform: true, oauthRefreshTokenEnc: true },
+  });
+  if (!existing) return;
+
+  if (existing.platform === "YOUTUBE" && existing.oauthRefreshTokenEnc) {
+    try {
+      await fetch("https://oauth2.googleapis.com/revoke", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ token: decryptOAuthToken(existing.oauthRefreshTokenEnc) }),
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch {
+      // כשל ברשת/פענוח לא חוסם את הניתוק המקומי
+    }
+  }
+
+  await prisma.businessChannel.delete({ where: { id: channelId } });
+  revalidatePath(REVALIDATE_PATH);
+}
+
+/**
+ * מתג "הצג בפרופיל העסק לאחרים" — כותב isPublic. הבעלות נבדקת בתוך ה-where (businessId של
+ * המשתמש), כך שלא ניתן לשנות נראות של ערוץ של עסק אחר (IDOR).
+ */
+export async function setBusinessChannelVisibility(formData: FormData): Promise<void> {
+  const user = await requireActiveUser();
+  const businessId = await resolveBusinessId(user);
+  if (!businessId) return;
+  if (await isRateLimited("business-social:visibility", 60, 600, user.id)) return;
+
+  const channelId = String(formData.get("channelId") ?? "");
+  const isPublic = formData.get("isPublic") === "true";
+  if (!channelId) return;
+
+  await prisma.businessChannel.updateMany({
+    where: { id: channelId, businessId },
+    data: { isPublic },
+  });
+
+  revalidatePath(REVALIDATE_PATH);
+  revalidatePath("/dashboard/businesses");
+}
+
 /* ───────────────────── חבילות תמחור (CreatorPricingPackage) ───────────────────── */
 
 const DELIVERABLE_TYPES: DeliverableType[] = [

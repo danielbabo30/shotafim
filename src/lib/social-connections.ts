@@ -16,6 +16,13 @@ export const CONNECT_PATH: Partial<Record<SocialPlatform, string>> = {
   INSTAGRAM: "/api/connect/facebook",
 };
 
+/** נתיב התחלת החיבור כולל היעד — ליוצר ללא פרמטר (התנהגות קיימת), למפרסם `?as=brand`. */
+function connectPathFor(platform: SocialPlatform, mode: SocialConnectMode): string | null {
+  const base = CONNECT_PATH[platform];
+  if (!base) return null;
+  return mode === "brand" ? `${base}?as=brand` : base;
+}
+
 export type SocialConnectionVM = {
   platform: SocialPlatform;
   name: string;
@@ -32,7 +39,14 @@ export type SocialConnectionVM = {
   followersCount: number | null;
   /** מתי ניתנה הסכמת העברת הנתונים (ISO). null = טרם ניתנה — כפתור החיבור חסום. */
   consentedAt: string | null;
+  /** מתי החיבור (OAuth) עודכן לאחרונה (ISO) — null אם לא מחובר דרך OAuth */
+  lastConnectedAt: string | null;
+  /** רק לערוצי עסק: האם הערוץ מוצג לאחרים בפרופיל העסק. null = לא רלוונטי (יוצר / לא מחובר). */
+  isPublic: boolean | null;
 };
+
+/** יעד החיבור — קובע את פרמטר `?as=` של ה-routes, את טקסט ההסכמה ואת ה-actions בגריד */
+export type SocialConnectMode = "creator" | "brand";
 
 type ChannelRow = {
   id: string;
@@ -40,6 +54,8 @@ type ChannelRow = {
   handle: string;
   followersCount: number;
   oauthTokenUpdatedAt: Date | null;
+  /** קיים רק ב-BusinessChannel */
+  isPublic?: boolean;
 };
 
 type ConsentRow = { platform: SocialPlatform; consentedAt: Date };
@@ -51,6 +67,7 @@ type ConsentRow = { platform: SocialPlatform; consentedAt: Date };
 export function buildSocialConnections(
   channels: ChannelRow[],
   consents: ConsentRow[],
+  mode: SocialConnectMode = "creator",
 ): SocialConnectionVM[] {
   const channelByPlatform = new Map(channels.map((c) => [c.platform, c]));
   const consentByPlatform = new Map(consents.map((c) => [c.platform, c.consentedAt]));
@@ -64,13 +81,15 @@ export function buildSocialConnections(
       platform: net.id,
       name: net.name,
       oauthReady: OAUTH_READY_PLATFORMS.includes(net.id),
-      connectPath: CONNECT_PATH[net.id] ?? null,
+      connectPath: connectPathFor(net.id, mode),
       connected,
       synced,
       channelId: channel?.id ?? null,
       handle: channel?.handle ?? null,
       followersCount: channel?.followersCount ?? null,
       consentedAt: consentedAt ? consentedAt.toISOString() : null,
+      lastConnectedAt: channel?.oauthTokenUpdatedAt?.toISOString() ?? null,
+      isPublic: mode === "brand" && channel ? (channel.isPublic ?? false) : null,
     };
   });
 }

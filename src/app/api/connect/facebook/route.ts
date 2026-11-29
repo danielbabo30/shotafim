@@ -1,8 +1,12 @@
 import { randomBytes } from "node:crypto";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { requireActiveUser } from "@/lib/app-user";
-import { resolveCreatorId } from "@/lib/actions/settings-actions";
-import { prisma } from "@/lib/prisma";
+import {
+  encodeStateCookie,
+  hasConnectConsent,
+  pickConnectMode,
+  resolveConnectOwner,
+} from "@/lib/connect-target";
 import { env } from "@/env";
 import { site } from "@/lib/site";
 
@@ -17,9 +21,11 @@ export const FACEBOOK_OAUTH_STATE_COOKIE = "facebook_oauth_state";
 const REDIRECT_URI_PATH = "/api/connect/facebook/callback";
 const GRAPH_VERSION = "v21.0";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const user = await requireActiveUser();
-  if (!user.roleKeys.includes("creator")) {
+  // יעד החיבור: ?as=brand|creator (ברירת מחדל: לפי התפקיד הפעיל) — נחתם בעוגיית ה-state.
+  const mode = pickConnectMode(user, request.nextUrl.searchParams.get("as"));
+  if (!mode) {
     return NextResponse.redirect(new URL("/dashboard", site.url));
   }
 
@@ -27,16 +33,12 @@ export async function GET() {
     return NextResponse.redirect(new URL("/dashboard/settings?facebook=error", site.url));
   }
 
-  // חובה: הסכמת היוצר להעברת נתונים נרשמה לפני החיבור (פייסבוק/אינסטגרם — אותה זרימה).
-  const creatorId = await resolveCreatorId(user);
-  if (!creatorId) {
+  // חובה: הסכמה להעברת נתונים נרשמה לפני החיבור (פייסבוק/אינסטגרם — אותה זרימה), בטבלה התואמת ליעד.
+  const owner = await resolveConnectOwner(user, mode);
+  if (!owner) {
     return NextResponse.redirect(new URL("/dashboard", site.url));
   }
-  const consent = await prisma.creatorSocialConsent.findFirst({
-    where: { creatorId, platform: { in: ["FACEBOOK", "INSTAGRAM"] } },
-    select: { id: true },
-  });
-  if (!consent) {
+  if (!(await hasConnectConsent(owner, ["FACEBOOK", "INSTAGRAM"]))) {
     return NextResponse.redirect(
       new URL("/dashboard/settings?facebook=consent-required", site.url),
     );
@@ -64,7 +66,7 @@ export async function GET() {
   // מגדירים את עוגיית ה-state ישירות על תגובת ה-redirect (לא דרך cookies() store) כדי
   // להבטיח שה-Set-Cookie נשלח יחד עם ה-307. secure=true — הסביבה תמיד HTTPS.
   const response = NextResponse.redirect(authUrl);
-  response.cookies.set(FACEBOOK_OAUTH_STATE_COOKIE, state, {
+  response.cookies.set(FACEBOOK_OAUTH_STATE_COOKIE, encodeStateCookie(state, mode, user.id), {
     httpOnly: true,
     secure: true,
     sameSite: "lax",

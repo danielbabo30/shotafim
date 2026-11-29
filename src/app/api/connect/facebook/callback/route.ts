@@ -1,9 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { requireActiveUser } from "@/lib/app-user";
-import { resolveCreatorId } from "@/lib/actions/settings-actions";
 import { encryptOAuthToken } from "@/lib/oauth-crypto";
-import { prisma } from "@/lib/prisma";
+import {
+  decodeStateCookie,
+  hasConnectConsent,
+  resolveConnectOwner,
+  upsertConnectedChannel,
+} from "@/lib/connect-target";
 import { env } from "@/env";
 import { site } from "@/lib/site";
 import { FACEBOOK_OAUTH_STATE_COOKIE } from "@/app/api/connect/facebook/route";
@@ -48,19 +52,11 @@ function errorRedirect(reason: string) {
  * GET /api/connect/facebook/callback — סיום חיבור OAuth לפייסבוק/אינסטגרם (WP-5).
  * מאמת state מול העוגייה (CSRF), מחליף code בטוקן משתמש, ממנף לטוקן ארוך-טווח, שולף את
  * עמוד הפייסבוק העסקי הראשון של המשתמש (עם טוקן העמוד), ומעדכן/יוצר CreatorChannel
- * (platform=FACEBOOK). אם לעמוד מקושר חשבון אינסטגרם עסקי — שולף גם אותו ומעדכן/יוצר
+ * או BusinessChannel (לפי היעד החתום ב-state; platform=FACEBOOK). אם לעמוד מקושר חשבון אינסטגרם עסקי — שולף גם אותו ומעדכן/יוצר
  * CreatorChannel נוסף (platform=INSTAGRAM).
  */
 async function handleCallback(request: NextRequest) {
   const user = await requireActiveUser();
-  if (!user.roleKeys.includes("creator")) {
-    return NextResponse.redirect(new URL("/dashboard", site.url));
-  }
-
-  const creatorId = await resolveCreatorId(user);
-  if (!creatorId) {
-    return errorRedirect("no-creator");
-  }
 
   const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
@@ -75,13 +71,23 @@ async function handleCallback(request: NextRequest) {
   }
 
   // אימות CSRF — לא לחשוף פרטים טכניים למשתמש הקצה
-  if (!state || !savedState || state !== savedState) {
+  // היעד (creator/brand) נקרא מהעוגייה החתומה בלבד — לא מפרמטר מהלקוח.
+  const saved = decodeStateCookie(savedState, user.id);
+  if (!state || !saved || state !== saved.state) {
     console.error(
-      `[facebook/callback] state-mismatch: url=${state ? "present" : "missing"} cookie=${savedState ? "present" : "missing"} match=${state === savedState}`,
+      `[facebook/callback] state-mismatch: url=${state ? "present" : "missing"} cookie=${savedState ? "present" : "missing"} valid=${saved != null}`,
     );
     const res = errorRedirect("state-mismatch");
     res.cookies.delete(FACEBOOK_OAUTH_STATE_COOKIE);
     return res;
+  }
+
+  const owner = await resolveConnectOwner(user, saved.mode);
+  if (!owner) {
+    return NextResponse.redirect(new URL("/dashboard", site.url));
+  }
+  if (!(await hasConnectConsent(owner, ["FACEBOOK", "INSTAGRAM"]))) {
+    return NextResponse.redirect(new URL(`${SETTINGS_PATH}?facebook=consent-required`, site.url));
   }
 
   if (!code) {
@@ -138,35 +144,15 @@ async function handleCallback(request: NextRequest) {
   }
 
   const pageAccessTokenEnc = encryptOAuthToken(page.access_token);
-  const now = new Date();
   const fbFollowers = page.followers_count ?? page.fan_count ?? 0;
 
-  await prisma.creatorChannel.upsert({
-    where: { creatorId_platform: { creatorId, platform: "FACEBOOK" } },
-    create: {
-      creatorId,
-      platform: "FACEBOOK",
-      handle: page.name,
-      channelUrl: page.link ?? `https://www.facebook.com/${page.id}`,
-      followersCount: fbFollowers,
-      externalAccountId: page.id,
-      oauthRefreshTokenEnc: pageAccessTokenEnc,
-      oauthScope: "pages_show_list,pages_read_engagement",
-      oauthTokenUpdatedAt: now,
-      isChannelVerified: true,
-      lastSyncedAt: now,
-    },
-    update: {
-      handle: page.name,
-      channelUrl: page.link ?? `https://www.facebook.com/${page.id}`,
-      followersCount: fbFollowers,
-      externalAccountId: page.id,
-      oauthRefreshTokenEnc: pageAccessTokenEnc,
-      oauthScope: "pages_show_list,pages_read_engagement",
-      oauthTokenUpdatedAt: now,
-      isChannelVerified: true,
-      lastSyncedAt: now,
-    },
+  await upsertConnectedChannel(owner, "FACEBOOK", {
+    handle: page.name,
+    channelUrl: page.link ?? `https://www.facebook.com/${page.id}`,
+    followersCount: fbFollowers,
+    externalAccountId: page.id,
+    oauthRefreshTokenEnc: pageAccessTokenEnc,
+    oauthScope: "pages_show_list,pages_read_engagement",
   });
 
   // שלב 4: אם לעמוד מקושר חשבון אינסטגרם עסקי — שולפים גם אותו ושומרים כערוץ נפרד
@@ -184,32 +170,13 @@ async function handleCallback(request: NextRequest) {
     }
 
     if (igRes.ok && igData.username) {
-      await prisma.creatorChannel.upsert({
-        where: { creatorId_platform: { creatorId, platform: "INSTAGRAM" } },
-        create: {
-          creatorId,
-          platform: "INSTAGRAM",
-          handle: `@${igData.username}`,
-          channelUrl: `https://www.instagram.com/${igData.username}`,
-          followersCount: igData.followers_count ?? 0,
-          externalAccountId: igData.id,
-          oauthRefreshTokenEnc: pageAccessTokenEnc,
-          oauthScope: "instagram_basic",
-          oauthTokenUpdatedAt: now,
-          isChannelVerified: true,
-          lastSyncedAt: now,
-        },
-        update: {
-          handle: `@${igData.username}`,
-          channelUrl: `https://www.instagram.com/${igData.username}`,
-          followersCount: igData.followers_count ?? 0,
-          externalAccountId: igData.id,
-          oauthRefreshTokenEnc: pageAccessTokenEnc,
-          oauthScope: "instagram_basic",
-          oauthTokenUpdatedAt: now,
-          isChannelVerified: true,
-          lastSyncedAt: now,
-        },
+      await upsertConnectedChannel(owner, "INSTAGRAM", {
+        handle: `@${igData.username}`,
+        channelUrl: `https://www.instagram.com/${igData.username}`,
+        followersCount: igData.followers_count ?? 0,
+        externalAccountId: igData.id,
+        oauthRefreshTokenEnc: pageAccessTokenEnc,
+        oauthScope: "instagram_basic",
       });
     }
   }

@@ -2,9 +2,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { cookies } from "next/headers";
 import { requireActiveUser } from "@/lib/app-user";
-import { resolveCreatorId } from "@/lib/actions/settings-actions";
 import { encryptOAuthToken } from "@/lib/oauth-crypto";
-import { prisma } from "@/lib/prisma";
+import {
+  decodeStateCookie,
+  findExistingRefreshToken,
+  hasConnectConsent,
+  resolveConnectOwner,
+  upsertConnectedChannel,
+} from "@/lib/connect-target";
 import { env } from "@/env";
 import { site } from "@/lib/site";
 import { YOUTUBE_OAUTH_STATE_COOKIE } from "@/app/api/connect/youtube/route";
@@ -40,18 +45,10 @@ function errorRedirect(reason: string) {
 /**
  * GET /api/connect/youtube/callback — סיום חיבור OAuth ליוטיוב (WP-5).
  * מאמת state מול העוגייה (CSRF), מחליף code בטוקנים, קורא נתוני ערוץ אמיתיים מ-YouTube Data API,
- * ומעדכן/יוצר CreatorChannel (platform=YOUTUBE) עם הטוקן המוצפן ונתוני הערוץ האמיתיים.
+ * ומעדכן/יוצר CreatorChannel או BusinessChannel (לפי היעד החתום ב-state) עם platform=YOUTUBE עם הטוקן המוצפן ונתוני הערוץ האמיתיים.
  */
 async function handleCallback(request: NextRequest) {
   const user = await requireActiveUser();
-  if (!user.roleKeys.includes("creator")) {
-    return NextResponse.redirect(new URL("/dashboard", site.url));
-  }
-
-  const creatorId = await resolveCreatorId(user);
-  if (!creatorId) {
-    return errorRedirect("no-creator");
-  }
 
   const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
@@ -67,9 +64,19 @@ async function handleCallback(request: NextRequest) {
     return NextResponse.redirect(new URL(`${SETTINGS_PATH}?youtube=cancelled`, site.url));
   }
 
-  // אימות CSRF — לא לחשוף פרטים טכניים למשתמש הקצה
-  if (!state || !savedState || state !== savedState) {
+  // אימות CSRF + יעד החיבור (creator/brand) מתוך העוגייה החתומה בלבד — לא מפרמטר מהלקוח
+  const saved = decodeStateCookie(savedState, user.id);
+  if (!state || !saved || state !== saved.state) {
     return errorRedirect("state-mismatch");
+  }
+
+  const owner = await resolveConnectOwner(user, saved.mode);
+  if (!owner) {
+    return NextResponse.redirect(new URL("/dashboard", site.url));
+  }
+  // הסכמה נבדקת שוב (ייתכן שנמחקה/לא קיימת) מול הטבלה התואמת ליעד
+  if (!(await hasConnectConsent(owner, ["YOUTUBE"]))) {
+    return NextResponse.redirect(new URL(`${SETTINGS_PATH}?youtube=consent-required`, site.url));
   }
 
   if (!code) {
@@ -99,18 +106,15 @@ async function handleCallback(request: NextRequest) {
     return errorRedirect("token-exchange-failed");
   }
 
-  const existingChannel = await prisma.creatorChannel.findUnique({
-    where: { creatorId_platform: { creatorId, platform: "YOUTUBE" } },
-    select: { oauthRefreshTokenEnc: true },
-  });
+  const existingRefreshToken = await findExistingRefreshToken(owner, "YOUTUBE");
 
   // אם לא התקבל refresh_token חדש (המשתמש כבר אישר בעבר) — יש לשמר את הקיים.
   // אם גם אין קיים ב-DB — אין דרך לרענן טוקן בעתיד; מכריחים ניסיון חוזר (prompt=consent כבר מוגדר ב-route ההתחלה).
   let refreshTokenEnc: string | undefined;
   if (tokenData.refresh_token) {
     refreshTokenEnc = encryptOAuthToken(tokenData.refresh_token);
-  } else if (existingChannel?.oauthRefreshTokenEnc) {
-    refreshTokenEnc = existingChannel.oauthRefreshTokenEnc;
+  } else if (existingRefreshToken) {
+    refreshTokenEnc = existingRefreshToken;
   } else {
     return errorRedirect("no-refresh-token");
   }
@@ -135,32 +139,13 @@ async function handleCallback(request: NextRequest) {
       ? 0
       : parseInt(channel.statistics.subscriberCount, 10);
 
-  await prisma.creatorChannel.upsert({
-    where: { creatorId_platform: { creatorId, platform: "YOUTUBE" } },
-    create: {
-      creatorId,
-      platform: "YOUTUBE",
-      handle,
-      channelUrl,
-      followersCount,
-      externalAccountId,
-      oauthRefreshTokenEnc: refreshTokenEnc,
-      oauthScope: tokenData.scope ?? null,
-      oauthTokenUpdatedAt: new Date(),
-      isChannelVerified: true,
-      lastSyncedAt: new Date(),
-    },
-    update: {
-      handle,
-      channelUrl,
-      followersCount,
-      externalAccountId,
-      oauthRefreshTokenEnc: refreshTokenEnc,
-      oauthScope: tokenData.scope ?? null,
-      oauthTokenUpdatedAt: new Date(),
-      isChannelVerified: true,
-      lastSyncedAt: new Date(),
-    },
+  await upsertConnectedChannel(owner, "YOUTUBE", {
+    handle,
+    channelUrl,
+    followersCount,
+    externalAccountId,
+    oauthRefreshTokenEnc: refreshTokenEnc,
+    oauthScope: tokenData.scope ?? null,
   });
 
   return NextResponse.redirect(new URL(`${SETTINGS_PATH}?youtube=connected`, site.url));

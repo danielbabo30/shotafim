@@ -46,6 +46,7 @@
 ## Completed specs
 - [`poc-mode-payments-flag.md`](poc-mode-payments-flag.md) — דגל `PAYMENTS_UI_ENABLED`: כיבוי ממשקי כסף ב-POC + הפעלת תוכנית שותפות ידנית בלי פיקדון (`activatePartnerProgramForPoc`)
 - [`privacy-hashing.md`](privacy-hashing.md) — hash v2 לזיהויי IP/UA/לקוח בתוסף (SEC-P-13)
+- [`business-social-connect.md`](business-social-connect.md) — חיבור OAuth של רשתות חברתיות לעסק + מתג נראות לאחרים
 
 | Feature | Spec file | Documented | Key findings for team lead |
 | --- | --- | --- | --- |

@@ -7,6 +7,7 @@ import { AccountForm } from "@/components/app/settings/account-form";
 import { BrandForm } from "@/components/app/settings/brand-form";
 import { CreatorProfileForm } from "@/components/app/settings/creator-profile-form";
 import { CreatorImages } from "@/components/app/settings/creator-images";
+import { BrandChannels } from "@/components/app/settings/brand-channels";
 import { CreatorChannels } from "@/components/app/settings/creator-channels";
 import { CreatorPricingPackages } from "@/components/app/settings/creator-pricing";
 import { SpaceOwnerForm } from "@/components/app/settings/space-owner-form";
@@ -103,6 +104,7 @@ export default async function SettingsPage({
         <section className="flex flex-col gap-4">
           <h2 className="text-on-surface text-lg font-bold">פרופיל מפרסם</h2>
           <BrandForm brand={data.brand} categories={brandCategories} />
+          <BrandChannels connections={data.brand.socialConnections} />
         </section>
       )}
 

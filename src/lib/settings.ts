@@ -56,6 +56,7 @@ export type BrandSettings = {
   companyId: string;
   entityType: LegalEntityType;
   businessModel: BusinessModel;
+  socialConnections: SocialConnectionVM[];
 };
 
 export type CreatorChannelVM = {
@@ -172,6 +173,19 @@ export const getSettingsData = cache(async (userId: string): Promise<SettingsDat
         entityType: true,
         businessModel: true,
         categories: { select: { categorySlug: true } },
+        // select מפורש — ללא oauthRefreshTokenEnc / externalAccountId
+        channels: {
+          orderBy: { createdAt: "asc" },
+          select: {
+            id: true,
+            platform: true,
+            handle: true,
+            followersCount: true,
+            oauthTokenUpdatedAt: true,
+            isPublic: true,
+          },
+        },
+        socialConsents: { select: { platform: true, consentedAt: true } },
       },
     }),
     prisma.creatorProfile.findUnique({
@@ -256,6 +270,11 @@ export const getSettingsData = cache(async (userId: string): Promise<SettingsDat
           companyId: businessProfile.companyId,
           entityType: businessProfile.entityType,
           businessModel: businessProfile.businessModel,
+          socialConnections: buildSocialConnections(
+            businessProfile.channels,
+            businessProfile.socialConsents,
+            "brand",
+          ),
         }
       : null,
     creator: creatorProfile

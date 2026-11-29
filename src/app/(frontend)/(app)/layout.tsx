@@ -16,8 +16,17 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     getPendingReviewPrompt(),
   ]);
 
+  const logo = shell.logo?.url
+    ? {
+        url: shell.logo.url,
+        alt: shell.logo.alt ?? null,
+        width: shell.logo.width ?? null,
+        height: shell.logo.height ?? null,
+      }
+    : null;
+
   return (
-    <AppShell siteName={shell.siteName} user={user} reviewPrompt={reviewPrompt}>
+    <AppShell siteName={shell.siteName} logo={logo} user={user} reviewPrompt={reviewPrompt}>
       {children}
     </AppShell>
   );
