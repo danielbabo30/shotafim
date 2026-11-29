@@ -36,7 +36,7 @@ export const DISPUTE_REASON_META: Record<
 > = {
   MISSED_DEADLINE: { label: "חריגה מדד-ליין", group: "delivery" },
   LOW_QUALITY: { label: "איכות ירודה", group: "delivery" },
-  BRIEF_DEVIATION: { label: "סטייה מהבריף", group: "delivery" },
+  BRIEF_DEVIATION: { label: "סטייה מהקמפיין", group: "delivery" },
   NON_RESPONSIVE: { label: "היעדר היענות", group: "delivery" },
   UNDERREPORTED_SALES: { label: "חשד לדיווח חסר של מכירות", group: "revenue" },
   FRAUDULENT_ORDERS: { label: "חשד להזמנות מזויפות", group: "revenue" },

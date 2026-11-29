@@ -118,7 +118,7 @@ export default async function RegisterCompletePage() {
             </div>
 
             <p className="text-on-surface-variant border-primary/20 border-e-2 pe-2 text-sm leading-relaxed">
-              תוכל להחליף מצב בכל שלב מתוך סרגל הניווט העליון כדי לעבור בין ניהול בריפים ותקציבים
+              תוכל להחליף מצב בכל שלב מתוך סרגל הניווט העליון כדי לעבור בין ניהול קמפיינים ותקציבים
               לבין צפייה במשימות ובארנק המשיכות.
             </p>
           </div>

@@ -8,7 +8,7 @@ export const ACTION_ERROR_MESSAGES = {
   "application-not-pending": "אפשר לאשר רק הצעה שממתינה למענה.",
   "asset-clash": "השטח כבר משובץ בתאריכים המבוקשים. בחרו חלון אחר.",
   "asset-unavailable": "שטח הפרסום שבהצעה אינו זמין יותר (הושבת או נמחק).",
-  "missing-partner-terms": "לבריף חסרים תנאי שותפות — לא ניתן לאשר הצעת תשלום פר רכישה.",
+  "missing-partner-terms": "לקמפיין חסרים תנאי שותפות — לא ניתן לאשר הצעת תשלום פר רכישה.",
   "campaign-not-found": "הקמפיין לא נמצא.",
   "campaign-has-contracts": "לא ניתן לבטל קמפיין שנפתחו בו חוזים.",
   "campaign-not-publishable": "אפשר לפרסם רק טיוטה.",

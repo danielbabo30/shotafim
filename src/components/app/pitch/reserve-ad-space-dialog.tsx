@@ -11,7 +11,7 @@ const labelCls = "text-on-surface mb-1 block text-sm font-semibold";
 const errCls = "text-error mt-1 text-xs";
 
 /**
- * "שריין ביומן" / "הצעת חסות" — פותח בריף AD_SPACE ממוקד לשטח בודד
+ * "שריין ביומן" / "הצעת חסות" — פותח קמפיין AD_SPACE ממוקד לשטח בודד
  * עם חלון תאריכים מבוקש. בעל השטח מקבל הזמנה ומתאם.
  */
 export function ReserveAdSpaceDialog({
@@ -56,7 +56,7 @@ export function ReserveAdSpaceDialog({
           </div>
 
           <p className="text-on-surface-variant text-sm leading-relaxed">
-            נפתח בריף ייעודי לשטח הזה ובעל השטח יקבל בקשת שריון לחלון שתבחרו. המחיר יוצע לפי מחיר
+            נפתח קמפיין ייעודי לשטח הזה ובעל השטח יקבל בקשת שריון לחלון שתבחרו. המחיר יוצע לפי מחיר
             הבסיס וניתן למשא ומתן.
           </p>
 

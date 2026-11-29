@@ -87,7 +87,7 @@ export async function CreatorDashboard() {
           </h2>
           {contracts.length === 0 ? (
             <p className="border-outline-variant bg-surface-lowest text-on-surface-variant rounded-xl border border-dashed p-8 text-center text-sm">
-              אין קמפיינים בעבודה כרגע. הגישו הצעה לבריף פתוח כדי להתחיל.
+              אין קמפיינים בעבודה כרגע. הגישו הצעה לקמפיין פתוח כדי להתחיל.
             </p>
           ) : (
             contracts.map((c) => <ContractProgressCard key={c.id} item={c} />)
@@ -97,11 +97,11 @@ export async function CreatorDashboard() {
         <div className="flex flex-col gap-4 lg:col-span-4">
           <h2 className="text-on-surface font-display flex items-center gap-2 text-xl font-bold">
             <RocketIcon className="text-warning size-5" />
-            בריפים חדשים
+            קמפיינים חדשים
           </h2>
           {briefs.length === 0 ? (
             <p className="border-outline-variant bg-surface-lowest text-on-surface-variant rounded-xl border border-dashed p-6 text-center text-sm">
-              אין כרגע בריפים פתוחים שמתאימים לך.
+              אין כרגע קמפיינים פתוחים שמתאימים לך.
             </p>
           ) : (
             <>
@@ -112,7 +112,7 @@ export async function CreatorDashboard() {
                 href="/dashboard/discover"
                 className="border-outline-variant text-primary hover:bg-surface-low flex h-10 items-center justify-center rounded-lg border text-sm font-medium transition-colors"
               >
-                לכל הבריפים הפתוחים
+                לכל הקמפיינים הפתוחים
               </Link>
             </>
           )}

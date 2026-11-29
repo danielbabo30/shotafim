@@ -3,7 +3,7 @@ import type { ApplicationStatus, CampaignTargetType, UserRole } from "@prisma/cl
 import type { ChipTone } from "@/lib/dashboard-brand";
 
 /**
- * שלב 6 — הצעות (pitches) לבריף. קובץ "טהור" (בלי server-only): קבועים + סכמת
+ * שלב 6 — הצעות (pitches) לקמפיין. קובץ "טהור" (בלי server-only): קבועים + סכמת
  * ולידציה, בשימוש גם בטופס הלקוח וגם ב-server action.
  */
 
@@ -16,7 +16,7 @@ export const APPLICATION_STATUS_META: Record<ApplicationStatus, { label: string;
     WITHDRAWN: { label: "ההצעה בוטלה", tone: "neutral" },
   };
 
-/** אילו סוגי בריף רלוונטיים לכל כובע ספק */
+/** אילו סוגי קמפיין רלוונטיים לכל כובע ספק */
 export const TARGET_TYPES_FOR_ROLE: Partial<Record<UserRole, CampaignTargetType[]>> = {
   CREATOR: ["CREATOR", "BOTH"],
   AD_SPACE_OWNER: ["AD_SPACE", "BOTH"],

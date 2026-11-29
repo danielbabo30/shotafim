@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireActiveUser } from "@/lib/app-user";
 
 /**
- * הקשר המפרסם ליצירת בריף — פרופיל העסק והסניפים שלו.
+ * הקשר המפרסם ליצירת קמפיין — פרופיל העסק והסניפים שלו.
  * מוחזר null כשלמשתמש עדיין אין פרופיל עסקי (טרם הושלם ה-onboarding של המותג).
  */
 export type BrandContext = {
@@ -86,7 +86,7 @@ export const listBrandCampaigns = cache(async (): Promise<BrandCampaignListItem[
   }));
 });
 
-/** קמפיינים פתוחים להצעות של המפרסם המחובר — לבורר "הזמנה לבריף" */
+/** קמפיינים פתוחים להצעות של המפרסם המחובר — לבורר "הזמנה לקמפיין" */
 export const listBrandOpenCampaigns = cache(
   async (
     targetType?: CampaignTargetType,

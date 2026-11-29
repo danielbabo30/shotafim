@@ -13,7 +13,7 @@ import { prisma } from "@/lib/prisma";
  * GET /dev/seed-creator-dashboard — זורע תמונת-מצב מלאה ליוצר תוכן דמו
  * (creator-board@bridgead.local) כדי שלוח-הבקרה של כובע "יוצר" יציג נתונים
  * אמיתיים מ-DB: פרופיל יוצר, חוזים כספק בשלבים שונים (עם EscrowHold והגשות
- * סקיצה), הצעות שממתינות למענה, ובריפים פתוחים.
+ * סקיצה), הצעות שממתינות למענה, וקמפיינים פתוחים.
  *
  * אידמפוטנטי — מדלג על כל ישות שכבר קיימת. פיתוח בלבד. להסיר לפני פרודקשן.
  * כניסה: /dev/login?email=creator-board@bridgead.local&role=creator
@@ -122,7 +122,7 @@ const CONTRACTS: ContractDef[] = [
   },
 ];
 
-/** בריפים פתוחים — 3 שמופיעים ב"בריפים חדשים" + 4 שהיוצר כבר הגיש להם (Pending) */
+/** קמפיינים פתוחים — 3 שמופיעים ב"קמפיינים חדשים" + 4 שהיוצר כבר הגיש להם (Pending) */
 type OpenCampaign = {
   brand: string;
   title: string;
@@ -366,7 +366,7 @@ export async function GET() {
       log.push(`${d.campaignTitle}: חוזה נוצר (${d.contractStatus})`);
     }
 
-    // ── בריפים פתוחים + הצעות ──
+    // ── קמפיינים פתוחים + הצעות ──
     for (const c of OPEN_CAMPAIGNS) {
       const biz = brandBiz.get(c.brand)!;
       let campaign = await prisma.campaign.findFirst({
@@ -406,13 +406,13 @@ export async function GET() {
               applicantId: creatorUser.id,
               proposedPriceILS: new Prisma.Decimal(c.proposedPrice ?? c.budget),
               estimatedDeliveryDays: 10,
-              coverLetter: "אשמח לקחת את הבריף הזה — הקהל שלי מאוד מגיב לתוכן כזה.",
+              coverLetter: "אשמח לקחת את הקמפיין הזה — הקהל שלי מאוד מגיב לתוכן כזה.",
               status: "SUBMITTED",
             },
           });
         }
       }
-      log.push(`בריף פתוח: ${c.title}${c.applied ? " (הוגשה הצעה)" : ""}`);
+      log.push(`קמפיין פתוח: ${c.title}${c.applied ? " (הוגשה הצעה)" : ""}`);
     }
 
     return NextResponse.json({

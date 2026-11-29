@@ -16,7 +16,7 @@ import { requireActiveUser } from "@/lib/app-user";
 import { TARGET_TYPES_FOR_ROLE } from "@/lib/pitch";
 
 /**
- * שלב 6 — שכבת קריאה לבריפים פתוחים ולהצעות. נתונים אמיתיים מ-Prisma,
+ * שלב 6 — שכבת קריאה לקמפיינים פתוחים ולהצעות. נתונים אמיתיים מ-Prisma,
  * מסונן למשתמש המחובר (ראה CLAUDE.md §"האזור האישי").
  */
 
@@ -90,7 +90,7 @@ export type CampaignDetail = {
   viewer: "owner" | "provider" | "other";
   /** owner בלבד */
   applications: ApplicationView[];
-  /** provider בלבד — ההצעה/הזמנה שלי לבריף הזה */
+  /** provider בלבד — ההצעה/הזמנה שלי לקמפיין הזה */
   myApplication: ApplicationView | null;
   canApply: boolean;
   /** provider בלבד — יש הזמנה פתוחה שאפשר לדחות */
@@ -291,8 +291,8 @@ export const getCampaignDetail = cache(
     const mine = views.find((v) => v.applicant.userId === user.id) ?? null;
     const myRaw = campaign.applications.find((a) => a.applicant.id === user.id) ?? null;
 
-    // גישה: הבעלים; ספק מתאים לבריף פתוח; או מי שיש לו הצעה/הזמנה בבריף.
-    // כל השאר (מפרסם אחר, ספק לא מתאים, בריף סגור/טיוטה) — כמו "לא נמצא".
+    // גישה: הבעלים; ספק מתאים לקמפיין פתוח; או מי שיש לו הצעה/הזמנה בקמפיין.
+    // כל השאר (מפרסם אחר, ספק לא מתאים, קמפיין סגור/טיוטה) — כמו "לא נמצא".
     if (!isOwner) {
       const visibleToProvider = isProvider && campaign.status === "OPEN_FOR_PITCHES";
       if (!visibleToProvider && !mine) return null;
@@ -310,7 +310,7 @@ export const getCampaignDetail = cache(
       totalBudgetILS: Number(campaign.totalBudgetILS),
       endDate: campaign.endDate,
       status: campaign.status,
-      // קישור חומרי הבריף חשוף רק לבעלים ולמי שהוזמן/הגיש הצעה
+      // קישור חומרי הקמפיין חשוף רק לבעלים ולמי שהוזמן/הגיש הצעה
       briefAssetsUrl: isOwner || mine ? campaign.briefAssetsUrl : null,
       hasPhysicalProduct: campaign.hasPhysicalProduct,
       compensationModel: campaign.compensationModel,
@@ -432,7 +432,7 @@ export const listProviderApplications = cache(async () => {
   }));
 });
 
-/** בריפים פתוחים שרלוונטיים לספק ושעדיין לא הגיש להם הצעה */
+/** קמפיינים פתוחים שרלוונטיים לספק ושעדיין לא הגיש להם הצעה */
 export const listDiscoverCampaigns = cache(async () => {
   const user = await requireActiveUser();
 
@@ -446,10 +446,10 @@ export const listDiscoverCampaigns = cache(async () => {
     where: {
       status: "OPEN_FOR_PITCHES",
       targetType: { in: [...new Set(allowed)] },
-      // הצעה שבוטלה (WITHDRAWN) לא מסתירה את הבריף — אפשר להגיש מחדש
+      // הצעה שבוטלה (WITHDRAWN) לא מסתירה את הקמפיין — אפשר להגיש מחדש
       applications: { none: { applicantId: user.id, status: { not: "WITHDRAWN" } } },
-      business: { userId: { not: user.id } }, // לא להציג בריף של עצמך
-      // בריף שעבר תאריך הסיום שלו לא נחשף יותר להצעות
+      business: { userId: { not: user.id } }, // לא להציג קמפיין של עצמך
+      // קמפיין שעבר תאריך הסיום שלו לא נחשף יותר להצעות
       OR: [{ endDate: null }, { endDate: { gte: new Date(startOfToday()) } }],
     },
     orderBy: { createdAt: "desc" },

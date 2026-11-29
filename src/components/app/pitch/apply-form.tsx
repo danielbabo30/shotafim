@@ -20,7 +20,7 @@ export type PitchPrefillProp = {
   assetId?: string | null;
 } | null;
 
-/** טופס הגשת הצעה לבריף (יוצר / בעל שטחים) */
+/** טופס הגשת הצעה לקמפיין (יוצר / בעל שטחים) */
 export function ApplyForm({
   campaignId,
   packages = [],
@@ -48,11 +48,11 @@ export function ApplyForm({
     >
       <input type="hidden" name="campaignId" value={campaignId} />
       <h2 className="text-on-surface text-lg font-bold">
-        {prefill ? "השלמת ההזמנה — הגשת הצעה" : "הגשת הצעה לבריף"}
+        {prefill ? "השלמת ההזמנה — הגשת הצעה" : "הגשת הצעה לקמפיין"}
       </h2>
       {prefill && (
         <p className="bg-primary-fixed text-on-primary-fixed rounded-lg p-3 text-sm">
-          הוזמנת לבריף הזה. הפרטים מולאו מראש — עדכנו לפי הצורך ושלחו.
+          הוזמנת לקמפיין הזה. הפרטים מולאו מראש — עדכנו לפי הצורך ושלחו.
         </p>
       )}
 

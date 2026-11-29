@@ -14,7 +14,7 @@ import { normalizeCheckpoints, partnerTermsSchema } from "@/lib/partner-terms";
 import { withActionError } from "@/lib/action-errors";
 
 /**
- * יצירת בריף קמפיין (טיוטה או פרסום להצעות).
+ * יצירת קמפיין (טיוטה או פרסום להצעות).
  * intent=draft → CampaignStatus.DRAFT · intent=publish → OPEN_FOR_PITCHES.
  * שכבת ה-Escrow (הפקדה בפועל) מתרחשת בהמשך — רק לאחר אישור הצעת יוצר.
  */
@@ -25,7 +25,7 @@ export async function createCampaign(
   const user = await requireActiveUser();
 
   if (!user.roleKeys.includes("brand")) {
-    return { status: "error", message: "רק חשבון מפרסם יכול ליצור בריף קמפיין." };
+    return { status: "error", message: "רק חשבון מפרסם יכול ליצור קמפיין." };
   }
 
   const business = await prisma.businessProfile.findUnique({
@@ -35,7 +35,7 @@ export async function createCampaign(
   if (!business) {
     return {
       status: "error",
-      message: "יש להשלים את פרופיל העסק לפני יצירת בריף קמפיין.",
+      message: "יש להשלים את פרופיל העסק לפני יצירת קמפיין.",
     };
   }
 

@@ -36,7 +36,7 @@ export function ApplicationReviewItem({
     <li className="border-outline-variant bg-surface-lowest rounded-xl border p-5">
       {campaignTitle && (
         <p className="text-on-surface-variant mb-3 text-xs">
-          לבריף:{" "}
+          לקמפיין:{" "}
           {campaignHref ? (
             <Link href={campaignHref} className="text-primary font-medium hover:underline">
               {campaignTitle}

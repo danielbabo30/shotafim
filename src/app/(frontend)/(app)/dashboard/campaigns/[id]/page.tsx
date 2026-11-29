@@ -18,7 +18,7 @@ import { cancelCampaign, publishCampaign } from "@/lib/actions/campaign-actions"
 import { withdrawApplication } from "@/lib/actions/application-actions";
 import { ChevronLeftIcon } from "@/components/marketing/icons";
 
-export const metadata: Metadata = { title: "בריף קמפיין" };
+export const metadata: Metadata = { title: "קמפיין" };
 
 const dateFmt = new Intl.DateTimeFormat("he-IL", {
   day: "numeric",
@@ -83,7 +83,7 @@ export default async function CampaignDetailPage({
         className="text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1 text-sm"
       >
         <ChevronLeftIcon className="size-4 rotate-180" />
-        {isOwner ? "כל הקמפיינים" : "גילוי בריפים"}
+        {isOwner ? "כל הקמפיינים" : "גילוי קמפיינים"}
       </Link>
 
       <ActionErrorBanner code={err} />
@@ -123,7 +123,7 @@ export default async function CampaignDetailPage({
           </h2>
           {detail.applications.length === 0 ? (
             <p className="text-on-surface-variant border-outline-variant rounded-xl border border-dashed p-6 text-sm">
-              עדיין לא התקבלו הצעות לבריף הזה.
+              עדיין לא התקבלו הצעות לקמפיין הזה.
             </p>
           ) : (
             <ul className="flex flex-col gap-3">
@@ -140,7 +140,7 @@ export default async function CampaignDetailPage({
         detail.myApplication.status !== "INVITED" && (
           <div className="border-outline-variant bg-surface-lowest flex flex-wrap items-center justify-between gap-3 rounded-xl border p-5">
             <div>
-              <p className="text-on-surface font-semibold">כבר הגשת הצעה לבריף הזה</p>
+              <p className="text-on-surface font-semibold">כבר הגשת הצעה לקמפיין הזה</p>
               <p className="text-on-surface-variant text-sm">
                 {formatShekels(detail.myApplication.proposedPriceILS)} · אספקה תוך{" "}
                 {detail.myApplication.estimatedDeliveryDays} ימים
@@ -167,7 +167,7 @@ export default async function CampaignDetailPage({
           <p className="text-on-surface font-semibold">
             {detail.invitationPrefill.adSpaceAssetTitle
               ? "בקשת שריון שהתקבלה"
-              : "הוזמנת להגיש הצעה לבריף הזה"}
+              : "הוזמנת להגיש הצעה לקמפיין הזה"}
           </p>
           {detail.invitationPrefill.adSpaceAssetTitle && (
             <p className="text-on-surface-variant">

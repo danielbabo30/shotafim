@@ -5,7 +5,7 @@ import { getBrandContext } from "@/lib/campaigns";
 import { arePaymentsEnabled } from "@/lib/payments-gate";
 import { CampaignWizard } from "@/components/app/campaign-wizard";
 
-export const metadata: Metadata = { title: "יצירת בריף קמפיין" };
+export const metadata: Metadata = { title: "יצירת קמפיין" };
 
 export default async function NewCampaignPage() {
   const user = await requireActiveUser();
@@ -16,7 +16,7 @@ export default async function NewCampaignPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <header className="text-center">
-        <h1 className="text-on-surface text-3xl font-bold">יצירת בריף פרסום חדש</h1>
+        <h1 className="text-on-surface text-3xl font-bold">יצירת קמפיין חדש</h1>
         <p className="text-on-surface-variant mt-2 text-sm">
           הגדירו את יעד הקמפיין, התוצרים והתקציב — ואז שמרו כטיוטה או פרסמו לקבלת הצעות.
         </p>
@@ -28,7 +28,7 @@ export default async function NewCampaignPage() {
         <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm rounded-lg border p-6">
           <h2 className="text-on-surface text-lg font-bold">צריך קודם פרופיל עסקי</h2>
           <p className="text-on-surface-variant mt-2 text-sm leading-relaxed">
-            כדי ליצור בריף קמפיין יש להשלים את פרופיל העסק (שם, ח.פ, סניפים). מסך הגדרת הפרופיל נמצא
+            כדי ליצור קמפיין יש להשלים את פרופיל העסק (שם, ח.פ, סניפים). מסך הגדרת הפרופיל נמצא
             בבנייה — לאחר שיושלם תוכלו לחזור לכאן.
           </p>
           <Link

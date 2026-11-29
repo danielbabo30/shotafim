@@ -9,7 +9,7 @@ import { SocialPlatform } from "@prisma/client";
 
 export type MarketplaceCreator = {
   id: string;
-  /** User.id של היוצר — נדרש להזמנה לבריף */
+  /** User.id של היוצר — נדרש להזמנה לקמפיין */
   userId: string;
   displayName: string;
   /** תמונת פרופיל (נתיב/קישור) — null אם לא הועלתה */

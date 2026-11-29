@@ -139,7 +139,7 @@ export function CampaignWizard({
 
   const goNext = () => {
     if (step === 1 && title.trim().length < 2) {
-      setTitleError("יש להזין כותרת לבריף כדי להמשיך.");
+      setTitleError("יש להזין כותרת לקמפיין כדי להמשיך.");
       titleRef.current?.focus();
       titleRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
@@ -321,14 +321,14 @@ export function CampaignWizard({
           <FieldError>{fieldErrors.compensationModel}</FieldError>
         </SectionCard>
 
-        <SectionCard title="פרטי הבריף והמותג">
+        <SectionCard title="פרטי הקמפיין והמותג">
           <div className="flex flex-col gap-6">
             <div>
               <label
                 htmlFor={`${uid}-title`}
                 className="text-on-surface mb-2 block text-sm font-medium"
               >
-                כותרת הבריף
+                כותרת הקמפיין
               </label>
               <input
                 id={`${uid}-title`}
@@ -380,7 +380,7 @@ export function CampaignWizard({
                 htmlFor={`${uid}-desc`}
                 className="text-on-surface mb-2 block text-sm font-medium"
               >
-                תיאור הבריף ומטרות
+                תיאור הקמפיין ומטרות
               </label>
               <textarea
                 id={`${uid}-desc`}
@@ -517,7 +517,7 @@ export function CampaignWizard({
 
       {/* ─────────── שלב 3 ─────────── */}
       <div hidden={step !== 3} className="flex flex-col gap-8">
-        <SectionCard title="סיכום הבריף">
+        <SectionCard title="סיכום הקמפיין">
           <dl className="divide-outline-variant grid divide-y text-sm">
             <SummaryRow term="סוג יעד" detail={targetTypeLabel(targetType)} />
             <SummaryRow
@@ -816,7 +816,7 @@ export function CampaignWizard({
                     : "לאחר שתאשרו הצעת יוצר, המערכת תנפיק לינק/קופון ייחודי. הלינק יעלה לאוויר לאחר שצוות BridgeAd יפעיל את התוכנית."}
                 </p>
                 <p className="text-on-surface-variant mt-2">
-                  בשלב זה אין חיוב. שמירה כטיוטה שומרת את הבריף; פרסום פותח אותו להצעות.
+                  בשלב זה אין חיוב. שמירה כטיוטה שומרת את הקמפיין; פרסום פותח אותו להצעות.
                 </p>
               </div>
             </div>
@@ -831,7 +831,7 @@ export function CampaignWizard({
                   : POC_PAYMENT_NOTICE + "."}
               </p>
               <p className="text-on-surface-variant mt-2">
-                בשלב זה אין חיוב. שמירה כטיוטה שומרת את הבריף לעריכה; פרסום פותח אותו לקבלת הצעות
+                בשלב זה אין חיוב. שמירה כטיוטה שומרת את הקמפיין לעריכה; פרסום פותח אותו לקבלת הצעות
                 מחיר מיוצרים.
               </p>
             </div>
@@ -867,7 +867,7 @@ export function CampaignWizard({
               disabled={isPending}
               className="bg-primary text-on-primary hover:bg-primary-hover shadow-ambient-sm inline-flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold transition-colors disabled:opacity-60"
             >
-              {isPending ? "שולח…" : "פרסום בריף לקבלת הצעות"}
+              {isPending ? "שולח…" : "פרסום קמפיין לקבלת הצעות"}
             </button>
           )}
           <button

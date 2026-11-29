@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeftIcon } from "@/components/marketing/icons";
 import type { CreatorBriefVM } from "@/lib/dashboard-creator";
 
-/** כרטיס בריף פתוח בטור הצדדי של לוח-הבקרה של היוצר — הכרטיס כולו מקשר לבריף */
+/** כרטיס קמפיין פתוח בטור הצדדי של לוח-הבקרה של היוצר — הכרטיס כולו מקשר לקמפיין */
 export function BriefMiniCard({ item }: { item: CreatorBriefVM }) {
   return (
     <Link

@@ -15,7 +15,7 @@ const dateFmt = new Intl.DateTimeFormat("he-IL", {
   year: "numeric",
 });
 
-/** תצוגת הבריף — משותפת לתצוגת המפרסם ולתצוגת הספק */
+/** תצוגת הקמפיין — משותפת לתצוגת המפרסם ולתצוגת הספק */
 export function CampaignBriefView({
   brief,
   paymentsEnabled = true,
@@ -156,7 +156,7 @@ export function CampaignBriefView({
           className="text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
         >
           <LinkIcon className="size-4" />
-          חומרי בריף מצורפים
+          חומרי קמפיין מצורפים
         </a>
       )}
     </div>

@@ -110,7 +110,7 @@ export default async function CreatorProfilePage({ params }: { params: Promise<{
       <InviteToCampaignDialog
         creatorUserId={creator.userId}
         openCampaigns={openCampaigns.map((c) => ({ id: c.id, title: c.title }))}
-        label="הזמנת היוצר לבריף"
+        label="הזמנת היוצר לקמפיין"
         className="bg-primary text-on-primary hover:bg-primary-hover shadow-ambient-sm inline-block w-fit cursor-pointer rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
       />
 

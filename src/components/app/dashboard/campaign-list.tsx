@@ -3,25 +3,25 @@ import { MegaphoneIcon, ChevronLeftIcon, PlusIcon } from "@/components/marketing
 import { StatusChip } from "@/components/app/status-chip";
 import type { CampaignRow } from "@/lib/dashboard-brand";
 
-/** רשימת הקמפיינים והבריפים הפעילים — הטור הרחב בלוח-הבקרה */
+/** רשימת הקמפיינים הפעילים — הטור הרחב בלוח-הבקרה */
 export function CampaignList({ campaigns }: { campaigns: CampaignRow[] }) {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-on-surface text-xl font-bold">קמפיינים ובריפים פעילים</h2>
+        <h2 className="font-display text-on-surface text-xl font-bold">קמפיינים פעילים</h2>
         <Link
           href="/dashboard/campaigns/new"
           className="text-primary hover:text-primary-hover flex min-h-11 items-center gap-1 text-sm font-semibold transition-colors"
         >
           <PlusIcon className="size-4" />
-          בריף חדש
+          קמפיין חדש
         </Link>
       </div>
 
       <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm divide-outline-variant divide-y overflow-hidden rounded-xl border">
         {campaigns.length === 0 ? (
           <p className="text-on-surface-variant p-8 text-center text-sm">
-            אין קמפיינים פעילים. פתחו בריף חדש כדי להתחיל.
+            אין קמפיינים פעילים. פתחו קמפיין חדש כדי להתחיל.
           </p>
         ) : (
           campaigns.map((c) => (

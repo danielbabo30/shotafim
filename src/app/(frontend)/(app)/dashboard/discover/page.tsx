@@ -8,7 +8,7 @@ import { deliverableLabel, targetTypeLabel } from "@/lib/campaign-brief";
 import { pluralHe } from "@/lib/plural";
 import { ArrowIcon, CalendarIcon, UsersIcon } from "@/components/marketing/icons";
 
-export const metadata: Metadata = { title: "גילוי בריפים" };
+export const metadata: Metadata = { title: "גילוי קמפיינים" };
 
 const dateFmt = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long" });
 
@@ -21,16 +21,16 @@ export default async function DiscoverPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-on-surface text-2xl font-bold">גילוי בריפים</h1>
+        <h1 className="text-on-surface text-2xl font-bold">גילוי קמפיינים</h1>
         <p className="text-on-surface-variant mt-1 max-w-2xl text-sm leading-relaxed">
-          בריפים פתוחים של מפרסמים שמתאימים לחשבון שלך. הגש הצעה — עם אישור המפרסם נפתח חדר עבודה
+          קמפיינים פתוחים של מפרסמים שמתאימים לחשבון שלך. הגש הצעה — עם אישור המפרסם נפתח חדר עבודה
           {arePaymentsEnabled() ? " ותקציב מובטח בנאמנות." : "."}
         </p>
       </div>
 
       {campaigns.length === 0 ? (
         <p className="text-on-surface-variant border-outline-variant rounded-xl border border-dashed p-8 text-sm">
-          כרגע אין בריפים פתוחים שמתאימים לך. נעדכן כשייפתחו חדשים.
+          כרגע אין קמפיינים פתוחים שמתאימים לך. נעדכן כשייפתחו חדשים.
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">

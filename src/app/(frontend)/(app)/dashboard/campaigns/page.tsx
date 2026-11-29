@@ -34,7 +34,9 @@ export default async function CampaignsPage({
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-on-surface text-2xl font-bold">קמפיינים</h1>
-          <p className="text-on-surface-variant mt-1 text-sm">הבריפים שפרסמתם והטיוטות שבעבודה.</p>
+          <p className="text-on-surface-variant mt-1 text-sm">
+            הקמפיינים שפרסמתם והטיוטות שבעבודה.
+          </p>
         </div>
         {brand && (
           <Link
@@ -49,7 +51,7 @@ export default async function CampaignsPage({
 
       {created && (
         <p className="border-success/30 bg-success-container text-success rounded-lg border px-4 py-3 text-sm font-medium">
-          הבריף נשמר בהצלחה.
+          הקמפיין נשמר בהצלחה.
         </p>
       )}
 
@@ -64,7 +66,7 @@ export default async function CampaignsPage({
         <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm rounded-lg border border-dashed p-10 text-center">
           <h2 className="text-on-surface text-lg font-bold">עוד אין קמפיינים</h2>
           <p className="text-on-surface-variant mx-auto mt-2 max-w-md text-sm leading-relaxed">
-            צרו בריף ראשון: הגדירו יעד, תוצרים ותקציב — ופרסמו אותו לקבלת הצעות מיוצרים ומבעלי
+            צרו קמפיין ראשון: הגדירו יעד, תוצרים ותקציב — ופרסמו אותו לקבלת הצעות מיוצרים ומבעלי
             שטחים.
           </p>
           <Link
@@ -72,7 +74,7 @@ export default async function CampaignsPage({
             className="bg-primary text-on-primary hover:bg-primary-hover shadow-ambient-sm mt-6 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors"
           >
             <PlusIcon className="size-4" />
-            יצירת בריף קמפיין
+            יצירת קמפיין
           </Link>
         </div>
       ) : (
@@ -138,7 +140,7 @@ export default async function CampaignsPage({
                   ? campaign.applicationCount === 1
                     ? "צפייה בהצעה ←"
                     : `צפייה ב-${campaign.applicationCount} הצעות ←`
-                  : "צפייה בבריף ←"}
+                  : "צפייה בקמפיין ←"}
               </Link>
             </li>
           ))}

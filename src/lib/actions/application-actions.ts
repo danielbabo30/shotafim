@@ -22,8 +22,8 @@ const ACTIVE_BOOKING_STATUSES = ["RESERVED", "CONFIRMED", "BROADCASTING"] as con
 const MAX_NOTE_LENGTH = 1000;
 
 /**
- * שלב 6 — הצעות לבריף.
- *  • submitApplication — ספק (יוצר / בעל שטחים) מגיש הצעה לבריף פתוח.
+ * שלב 6 — הצעות לקמפיין.
+ *  • submitApplication — ספק (יוצר / בעל שטחים) מגיש הצעה לקמפיין פתוח.
  *  • acceptApplication — מפרסם מאשר הצעה → נוצר Contract (AWAITING_ESCROW).
  *  • rejectApplication — מפרסם דוחה הצעה.
  *  • withdrawApplication — הספק מבטל הצעה שהגיש.
@@ -69,15 +69,15 @@ export async function submitApplication(
       business: { select: { userId: true } },
     },
   });
-  if (!campaign) return { status: "error", message: "הבריף לא נמצא." };
+  if (!campaign) return { status: "error", message: "הקמפיין לא נמצא." };
   if (campaign.business.userId === user.id) {
-    return { status: "error", message: "אי אפשר להגיש הצעה לבריף של עצמך." };
+    return { status: "error", message: "אי אפשר להגיש הצעה לקמפיין של עצמך." };
   }
   if (campaign.status !== "OPEN_FOR_PITCHES") {
-    return { status: "error", message: "הבריף אינו פתוח להצעות." };
+    return { status: "error", message: "הקמפיין אינו פתוח להצעות." };
   }
   if (campaign.endDate && campaign.endDate.getTime() < startOfToday().getTime()) {
-    return { status: "error", message: "תאריך הסיום של הבריף עבר — אי אפשר להגיש הצעה." };
+    return { status: "error", message: "תאריך הסיום של הקמפיין עבר — אי אפשר להגיש הצעה." };
   }
 
   const allowed = [
@@ -85,7 +85,7 @@ export async function submitApplication(
     ...(user.roleKeys.includes("space") ? (TARGET_TYPES_FOR_ROLE.AD_SPACE_OWNER ?? []) : []),
   ];
   if (!allowed.includes(campaign.targetType)) {
-    return { status: "error", message: "הבריף אינו מתאים לסוג החשבון שלך." };
+    return { status: "error", message: "הקמפיין אינו מתאים לסוג החשבון שלך." };
   }
 
   // אימות בעלות על נכס / חבילה שנבחרו
@@ -116,7 +116,7 @@ export async function submitApplication(
   if (existing) {
     // הזמנה (INVITED) או הצעה שבוטלה בידי הספק (WITHDRAWN) — אפשר להגיש מחדש
     if (existing.status !== "INVITED" && existing.status !== "WITHDRAWN") {
-      return { status: "error", message: "כבר הגשת הצעה לבריף הזה." };
+      return { status: "error", message: "כבר הגשת הצעה לקמפיין הזה." };
     }
     await prisma.campaignApplication.update({
       where: { id: existing.id },
@@ -145,7 +145,7 @@ export async function submitApplication(
       });
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
-        return { status: "error", message: "כבר הגשת הצעה לבריף הזה." };
+        return { status: "error", message: "כבר הגשת הצעה לקמפיין הזה." };
       }
       throw e;
     }
@@ -446,7 +446,7 @@ export async function withdrawApplication(formData: FormData): Promise<void> {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  זרימות brand-initiated: הזמנת יוצר לבריף / שריון שטח פרסום
+//  זרימות brand-initiated: הזמנת יוצר לקמפיין / שריון שטח פרסום
 // ─────────────────────────────────────────────────────────────
 
 export type BrandInviteState = { status: "idle" | "error"; message?: string } | null;
@@ -464,7 +464,7 @@ async function requireBrandBusiness() {
 }
 
 /**
- * "הזמנה לבריף" — המפרסם מזמין יוצר לבריף פתוח קיים.
+ * "הזמנה לקמפיין" — המפרסם מזמין יוצר לקמפיין פתוח קיים.
  * יוצר CampaignApplication בסטטוס INVITED; היוצר משלים אותה ל-SUBMITTED
  * דרך /dashboard/campaigns/[id] (טופס ההגשה ממולא מראש מפרטי ההזמנה).
  */
@@ -485,12 +485,12 @@ export async function inviteToCampaign(
     where: { id: campaignId, businessId: ctx.businessId },
     select: { id: true, status: true, targetType: true },
   });
-  if (!campaign) return { status: "error", message: "הבריף לא נמצא." };
+  if (!campaign) return { status: "error", message: "הקמפיין לא נמצא." };
   if (campaign.status !== "OPEN_FOR_PITCHES") {
-    return { status: "error", message: "אפשר להזמין רק לבריף פתוח להצעות." };
+    return { status: "error", message: "אפשר להזמין רק לקמפיין פתוח להצעות." };
   }
   if (campaign.targetType === "AD_SPACE") {
-    return { status: "error", message: "הבריף מיועד לשטחי פרסום — אי אפשר להזמין אליו יוצר." };
+    return { status: "error", message: "הקמפיין מיועד לשטחי פרסום — אי אפשר להזמין אליו יוצר." };
   }
   if (creatorUserId === ctx.userId) {
     return { status: "error", message: "אי אפשר להזמין את עצמך." };
@@ -524,7 +524,7 @@ export async function inviteToCampaign(
     });
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
-      return { status: "error", message: "היוצר כבר הוזמן לבריף הזה או שכבר הגיש הצעה." };
+      return { status: "error", message: "היוצר כבר הוזמן לקמפיין הזה או שכבר הגיש הצעה." };
     }
     throw e;
   }
@@ -540,7 +540,7 @@ export type ReserveState = {
 } | null;
 
 /**
- * "שריין ביומן" / "הצעת חסות" — המפרסם פותח בריף AD_SPACE ממוקד לשטח בודד
+ * "שריין ביומן" / "הצעת חסות" — המפרסם פותח קמפיין AD_SPACE ממוקד לשטח בודד
  * ומזמין את בעל השטח (CampaignApplication INVITED עם חלון התאריכים המבוקש).
  */
 export async function reserveAdSpace(

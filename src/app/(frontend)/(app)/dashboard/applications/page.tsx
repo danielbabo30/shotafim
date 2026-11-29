@@ -32,7 +32,7 @@ async function BrandInbox({ err }: { err?: string }) {
       <div>
         <h1 className="text-on-surface text-2xl font-bold">פניות והצעות</h1>
         <p className="text-on-surface-variant mt-1 text-sm leading-relaxed">
-          הצעות שהתקבלו לבריפים שלך וממתינות למענה. אישור הצעה יוצר חוזה ופותח חדר עבודה.
+          הצעות שהתקבלו לקמפיינים שלך וממתינות למענה. אישור הצעה יוצר חוזה ופותח חדר עבודה.
         </p>
       </div>
 
@@ -113,7 +113,7 @@ async function ProviderPitches({ err }: { err?: string }) {
           <p className="text-on-surface-variant border-outline-variant rounded-xl border border-dashed p-8 text-sm">
             עדיין לא הגשת הצעות.{" "}
             <Link href="/dashboard/discover" className="text-primary font-medium hover:underline">
-              עיין בבריפים פתוחים
+              עיין בקמפיינים פתוחים
             </Link>
           </p>
         ) : (
@@ -170,7 +170,7 @@ async function ProviderPitches({ err }: { err?: string }) {
                         <ConfirmButton
                           variant="ghost"
                           size="md"
-                          confirmMessage="לבטל את ההצעה? אפשר יהיה להגיש הצעה חדשה כל עוד הבריף פתוח."
+                          confirmMessage="לבטל את ההצעה? אפשר יהיה להגיש הצעה חדשה כל עוד הקמפיין פתוח."
                         >
                           בטל הצעה
                         </ConfirmButton>

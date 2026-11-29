@@ -3,7 +3,7 @@ import { CampaignTargetType, CompensationModel, DeliverableType } from "@prisma/
 import type { CampaignStatus } from "@prisma/client";
 
 /**
- * קבועים + סכמת ולידציה לבריף קמפיין.
+ * קבועים + סכמת ולידציה לקמפיין.
  * קובץ "טהור" (בלי server-only) — משמש גם את הטופס בצד הלקוח לתוויות.
  */
 
@@ -21,7 +21,7 @@ export const CAMPAIGN_TARGET_TYPES = [
   {
     value: CampaignTargetType.BOTH,
     title: "קמפיין משולב 360°",
-    description: "יוצרים ושטחי פרסום יחד, תחת בריף אחד",
+    description: "יוצרים ושטחי פרסום יחד, תחת קמפיין אחד",
   },
 ] as const;
 
@@ -66,14 +66,14 @@ export const CAMPAIGN_STATUS_META: Record<CampaignStatus, { label: string; class
 
 /**
  * סכמה אחת לשתי הפעולות. "draft" מאפשר שמירה חלקית;
- * "publish" מחייב את השדות שנדרשים כדי לפרסם בריף להצעות.
+ * "publish" מחייב את השדות שנדרשים כדי לפרסם קמפיין להצעות.
  */
 export const campaignFormSchema = z
   .object({
     intent: z.enum(["draft", "publish"]),
     targetType: z.enum(CampaignTargetType),
     compensationModel: z.enum(CompensationModel).default("FIXED_FEE"),
-    title: z.string().trim().min(2, "יש להזין כותרת לבריף").max(120, "הכותרת ארוכה מדי"),
+    title: z.string().trim().min(2, "יש להזין כותרת לקמפיין").max(120, "הכותרת ארוכה מדי"),
     locationId: z.string().trim().max(60).optional(),
     description: z.string().trim().max(4000, "התיאור ארוך מדי").optional().default(""),
     briefAssetsUrl: z.string().trim().max(500).optional().default(""),
@@ -116,12 +116,12 @@ export const campaignFormSchema = z
         message: "מודל תגמול משולב עדיין לא זמין — בחרו תשלום קבוע או תשלום פר רכישה",
       });
     }
-    // בריף שטחי פרסום בלבד לא מקבל תוצרי יוצר
+    // קמפיין שטחי פרסום בלבד לא מקבל תוצרי יוצר
     if (v.targetType === "AD_SPACE" && v.deliverables.length > 0) {
       ctx.addIssue({
         code: "custom",
         path: ["deliverables"],
-        message: "בריף לשטחי פרסום אינו כולל תוצרי יוצר — הסירו את התוצרים או בחרו סוג אחר",
+        message: "קמפיין לשטחי פרסום אינו כולל תוצרי יוצר — הסירו את התוצרים או בחרו סוג אחר",
       });
     }
     if (v.intent === "publish") {

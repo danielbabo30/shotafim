@@ -4,7 +4,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 /**
- * GET /dev/seed-pitches — יוצר בריף פתוח למשתמש הבדיקה (dev@bridgead.local) +
+ * GET /dev/seed-pitches — יוצר קמפיין פתוח למשתמש הבדיקה (dev@bridgead.local) +
  * 3 הצעות מיוצרי הדמו של המרקטפלייס, כדי לבדוק את שלב 6 (הצעות → אישור → חוזה).
  *
  * דורש: /dev/login (יוצר את dev@bridgead.local) ו-/dev/seed-marketplace (היוצרים).
@@ -12,7 +12,7 @@ import { prisma } from "@/lib/prisma";
  */
 
 const BRAND_EMAIL = "dev@bridgead.local";
-const CAMPAIGN_TITLE = "בריף פתוח — סדרת רילסים לחורף";
+const CAMPAIGN_TITLE = "קמפיין פתוח — סדרת רילסים לחורף";
 
 const PITCHERS = [
   {
@@ -84,7 +84,7 @@ export async function GET() {
         },
       }));
 
-    const log: string[] = [`בריף: ${campaign.title} (${campaign.status})`];
+    const log: string[] = [`קמפיין: ${campaign.title} (${campaign.status})`];
 
     for (const p of PITCHERS) {
       const creator = await prisma.user.findUnique({ where: { email: p.email } });
