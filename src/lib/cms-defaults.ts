@@ -72,7 +72,7 @@ export const DEFAULT_LEGAL_LINKS: NonNullable<SiteSetting["legalLinks"]> = [
   { label: "מדיניות קובצי Cookie", href: "/legal/cookies" },
 ];
 
-export const DEFAULT_SITE_NAME = "שותפים";
+export const DEFAULT_SITE_NAME = "BridgeAd";
 
 export const DEFAULT_FOOTER_TAGLINE =
   "המרקטפלייס הבטוח והמתקדם ביותר לחיבור בין מותגים ליוצרי תוכן ושטחי פרסום דיגיטליים.";

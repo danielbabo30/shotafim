@@ -9,7 +9,7 @@ import { requireRegistrationUser } from "@/lib/registration";
 
 export const metadata: Metadata = {
   title: "בחירת תפקיד",
-  description: "שלב 2 בהרשמה — בחירת התפקידים שלך במערכת שותפים.",
+  description: "שלב 2 בהרשמה — בחירת התפקידים שלך במערכת BridgeAd.",
 };
 
 export default async function RegisterRolesPage() {

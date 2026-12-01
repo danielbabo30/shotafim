@@ -10,7 +10,7 @@ import { AuthProgress } from "@/components/auth/auth-progress";
 
 export const metadata: Metadata = {
   title: "הרשמה",
-  description: "פתיחת חשבון במערכת שותפים — תהליך הרשמה מאובטח בשלושה שלבים.",
+  description: "פתיחת חשבון במערכת BridgeAd — תהליך הרשמה מאובטח בשלושה שלבים.",
 };
 
 const REDIRECT_TO = "/register/roles";
@@ -142,7 +142,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Sea
               <Link href="/legal/privacy" className="text-primary hover:underline">
                 למדיניות הפרטיות
               </Link>{" "}
-              של שותפים, לרבות שימוש בפרטים אלו לצורך אימות זהות מול ספק הנאמנות.
+              של BridgeAd, לרבות שימוש בפרטים אלו לצורך אימות זהות מול ספק הנאמנות.
             </label>
           </div>
 

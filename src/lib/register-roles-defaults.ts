@@ -8,7 +8,7 @@ import type { RegisterRoles } from "@/payload-types";
 type RegisterRolesData = Omit<RegisterRoles, "id" | "updatedAt" | "createdAt">;
 
 export const DEFAULT_REGISTER_ROLES: RegisterRolesData = {
-  heading: "מה תרצה לעשות בשותפים?",
+  heading: "מה תרצה לעשות ב-BridgeAd?",
   subheading: "אפשר לבחור יותר מתפקיד אחד ולנהל הכל מחשבון יחיד. הגדרות התפקיד יותאמו בהמשך.",
   brandRole: {
     eyebrow: "מפרסם / עסק",

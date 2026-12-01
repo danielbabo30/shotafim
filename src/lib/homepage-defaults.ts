@@ -7,7 +7,7 @@ import type { Homepage } from "@/payload-types";
  */
 
 export const DEFAULT_HOMEPAGE_HERO: Homepage["hero"] = {
-    headingLead: "פרסום שאפשר למדוד. ",
+  headingLead: "פרסום שאפשר למדוד. ",
   headingHighlight: "שותפים שאפשר לסמוך עליהם.",
   headingTail: "",
   body: "מקום אחד שבו עסקים מוצאים יוצרים ושטחי פרסום, סוגרים הסכם ברור ורואים מה הקמפיין באמת הביא. בלי ניחושים ובלי מרדף.",

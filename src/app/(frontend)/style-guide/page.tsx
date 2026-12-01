@@ -30,7 +30,7 @@ export default function StyleGuidePage() {
   return (
     <Container className="flex flex-col gap-16 py-16">
       <header>
-        <h1 className="text-4xl font-bold">Style Guide — שותפים</h1>
+        <h1 className="text-4xl font-bold">Style Guide — BridgeAd</h1>
         <p className="text-on-surface-variant mt-2">
           רפרנס חי של ה-Design Tokens והרכיבים. מקור: DESIGN.md.
         </p>

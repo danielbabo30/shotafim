@@ -54,7 +54,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: {
-      titleSuffix: "· ניהול שותפים",
+      titleSuffix: "· ניהול BridgeAd",
     },
   },
 

@@ -205,7 +205,7 @@ export const getBusinessDetail = cache(
         sentiment: r.sentiment,
         feedbackText: r.feedbackText,
         createdAt: r.createdAt,
-        authorDisplayName: firstNameOf(r.author.name) ?? "משתמש שותפים",
+        authorDisplayName: firstNameOf(r.author.name) ?? "משתמש BridgeAd",
       })),
     };
   },

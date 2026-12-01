@@ -82,7 +82,7 @@ export default async function EarningsPage() {
 
       <p className="border-outline-variant bg-surface-container text-on-surface-variant flex items-start gap-2 rounded-lg border p-3 text-xs leading-relaxed">
         <InfoIcon className="mt-0.5 size-4 shrink-0" />
-        המשיכות מעובדות ידנית על ידי צוות שותפים עד לחיבור מלא של ספק סליקה. יתרה זמינה משוחררת
+        המשיכות מעובדות ידנית על ידי צוות BridgeAd עד לחיבור מלא של ספק סליקה. יתרה זמינה משוחררת
         לחשבון הבנק שהוגדר בהגדרות תוך 3 ימי עסקים.
       </p>
 

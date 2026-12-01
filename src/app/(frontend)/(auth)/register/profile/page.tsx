@@ -7,7 +7,7 @@ import { getPartnerCategoriesForScope } from "@/lib/partner-categories-query";
 
 export const metadata: Metadata = {
   title: "הגדרת פרופיל",
-  description: "שלב 3 בהרשמה — הגדרת פרטי הפעילות והתשלום שלך במערכת שותפים.",
+  description: "שלב 3 בהרשמה — הגדרת פרטי הפעילות והתשלום שלך במערכת BridgeAd.",
 };
 
 export default async function RegisterProfilePage() {

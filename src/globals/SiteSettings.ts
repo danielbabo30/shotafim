@@ -27,7 +27,7 @@ export const SiteSettings: GlobalConfig = {
               label: { he: "שם האתר" },
               type: "text",
               required: true,
-              defaultValue: "שותפים",
+              defaultValue: "BridgeAd",
               admin: { description: "משמש לכותרות, meta, וכטקסט חלופי ללוגו" },
             },
             {
@@ -176,7 +176,7 @@ export const SiteSettings: GlobalConfig = {
               name: "copyrightHolder",
               label: { he: "שם בזכויות היוצרים" },
               type: "text",
-              defaultValue: "שותפים",
+              defaultValue: "BridgeAd",
               admin: { description: "יוצג כ: © {שנה} {שם}. כל הזכויות שמורות." },
             },
           ],

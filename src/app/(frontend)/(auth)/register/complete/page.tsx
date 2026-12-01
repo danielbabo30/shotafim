@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title: "ההרשמה הושלמה",
-  description: "החשבון שלך במערכת שותפים מוכן לפעילות.",
+  description: "החשבון שלך במערכת BridgeAd מוכן לפעילות.",
 };
 
 const CHECKLIST: Record<RoleKey, string> = {
@@ -87,7 +87,7 @@ export default async function RegisterCompletePage() {
         </h1>
         <p className="text-on-surface-variant mx-auto mb-8 max-w-lg leading-relaxed">
           {subject} {profileNames.length > 1 ? "נוצרו" : "נוצר"} בהצלחה. הפרטים נשלחו לאימות צוות
-          שותפים — בינתיים אפשר להיכנס לאזור האישי ולהתחיל.
+          BridgeAd — בינתיים אפשר להיכנס לאזור האישי ולהתחיל.
         </p>
 
         {roleKeys.length > 1 && (
