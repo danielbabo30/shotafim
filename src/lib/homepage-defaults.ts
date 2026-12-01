@@ -38,7 +38,6 @@ export const DEFAULT_HOMEPAGE_BRAND_CARD: Homepage["brandCard"] = {
 };
 
 export const DEFAULT_HOMEPAGE_INFLUENCER_CARD: Homepage["influencerCard"] = {
-  badge: "פופולרי",
   title: "למשפיענים",
   body: "הקהל שלך שווה כסף. קבל הצעות ממותגים אמיתיים, סגור תנאים בכתב, ועבוד בלי לרדוף אחרי תשלום.",
   features: [
