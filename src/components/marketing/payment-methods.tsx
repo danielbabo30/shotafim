@@ -1,18 +1,17 @@
-import { ShieldCheckIcon, ReceiptIcon, GavelIcon } from "@/components/marketing/icons";
+import { ShieldCheckIcon, ReceiptIcon } from "@/components/marketing/icons";
 
-/** שלוש נקודות אמון קצרות — צ'יפים עם אייקון (פוטר). */
+/** שתי נקודות אמון קצרות — צ'יפים עם אייקון (פוטר). */
 export function TrustChips() {
   const items = [
     { icon: ShieldCheckIcon, label: "נאמנות מאובטחת" },
     { icon: ReceiptIcon, label: "חשבוניות אוטומטיות" },
-    { icon: GavelIcon, label: "פתרון מחלוקות" },
   ];
   return (
-    <ul className="mt-5 flex flex-wrap gap-2">
+    <ul className="mt-5 flex flex-wrap gap-1.5">
       {items.map(({ icon: Icon, label }) => (
         <li
           key={label}
-          className="border-outline-variant/60 bg-surface-lowest text-on-surface-variant inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
+          className="border-outline-variant/60 bg-surface-lowest text-on-surface-variant inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-medium whitespace-nowrap"
         >
           <Icon className="text-success size-3.5" />
           {label}
