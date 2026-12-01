@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/container";
-import { ShieldCheckIcon } from "@/components/marketing/icons";
+import { ShieldCheckIcon, UploadFileIcon } from "@/components/marketing/icons";
 import type { Homepage } from "@/payload-types";
 
 /** מקטע ארנק הנאמנות — כותרת + תיאור + ציר שלבים, לצד ויזואל דקורטיבי. */
@@ -74,8 +74,8 @@ function EscrowVisual() {
       {/* שלב 2 — הגשת תוכן */}
       <div className="border-primary/20 bg-surface-lowest shadow-ambient-lg absolute start-1/2 top-1/2 w-64 -translate-x-1/2 -translate-y-1/2 rounded-xl border p-5">
         <div className="mb-3 flex items-center gap-3">
-          <span className="from-primary to-primary-container text-on-primary flex size-10 items-center justify-center rounded-lg bg-gradient-to-br text-lg font-bold">
-            ↻
+          <span className="from-primary to-primary-container text-on-primary flex size-10 items-center justify-center rounded-lg bg-gradient-to-br">
+            <UploadFileIcon className="size-5" />
           </span>
           <div>
             <p className="text-sm font-bold">הגשת תוכן</p>

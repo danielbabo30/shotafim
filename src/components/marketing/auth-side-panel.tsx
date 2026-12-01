@@ -71,12 +71,6 @@ export function AuthSidePanel({
             {siteName}
           </span>
         )}
-        {panel.statusLabel && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-            <span className="bg-success size-2 rounded-full" />
-            {panel.statusLabel}
-          </span>
-        )}
       </div>
 
       {/* כותרת ראשית */}
@@ -156,14 +150,7 @@ export function AuthSidePanel({
                         }`}
                       />
                     ))
-                : [0, 1, 2].map((i) => (
-                    <span
-                      key={i}
-                      className={`size-6 rounded-full border border-white bg-white/25 ${
-                        i > 0 ? "-ms-2" : ""
-                      }`}
-                    />
-                  ))}
+                : null}
             </div>
             <span className="text-inverse-on-surface/80 text-xs font-semibold">
               {panel.metric.trustText}

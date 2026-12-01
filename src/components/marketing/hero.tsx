@@ -56,17 +56,46 @@ function HeroVisual() {
   return (
     <div className="relative hidden h-[460px] lg:block">
       <div className="from-surface-low via-surface-lowest to-surface-high shadow-ambient-lg absolute inset-6 rounded-xl bg-gradient-to-tr opacity-70" />
-      <div className="border-outline-variant/40 bg-surface-lowest shadow-ambient-lg absolute inset-10 flex flex-col overflow-hidden rounded-xl border">
-        <div className="border-outline-variant/40 flex h-11 items-center gap-2 border-b px-4">
-          <span className="bg-error/70 size-3 rounded-full" />
-          <span className="bg-outline/50 size-3 rounded-full" />
-          <span className="bg-success/70 size-3 rounded-full" />
+      <div className="border-outline-variant/40 bg-surface-lowest shadow-ambient-lg absolute inset-10 flex flex-col gap-4 overflow-hidden rounded-xl border p-5">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold">קמפיין אביב</span>
+          <span className="bg-success-container text-success rounded-full px-2.5 py-0.5 text-xs font-semibold">
+            פעיל
+          </span>
         </div>
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8">
-          <GridGlyph className="text-primary/30 size-16" />
-          <div className="bg-surface-high h-4 w-48 rounded-full" />
-          <div className="bg-surface-container h-3 w-32 rounded-full" />
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            { label: "מכירות", value: "142" },
+            { label: "קליקים", value: "3.9K" },
+            { label: "המרה", value: "3.6%" },
+          ].map((k) => (
+            <div key={k.label} className="bg-surface-low rounded-lg p-3">
+              <p className="text-on-surface-variant text-xs">{k.label}</p>
+              <p className="text-primary mt-1 text-xl font-bold">{k.value}</p>
+            </div>
+          ))}
         </div>
+        <div className="bg-surface-low flex flex-1 items-end gap-2 rounded-lg p-4">
+          {[34, 48, 42, 60, 54, 78, 90].map((h, i) => (
+            <span
+              key={i}
+              className={`flex-1 rounded-t-sm ${i === 6 ? "bg-primary" : "bg-primary/40"}`}
+              style={{ height: `${h}%` }}
+            />
+          ))}
+        </div>
+        <ul className="space-y-2 text-sm">
+          {["יוצרת: אופנה ולייפסטייל", "שטח פרסום: מסך עירוני"].map((t) => (
+            <li
+              key={t}
+              className="border-outline-variant/40 flex items-center justify-between rounded-lg border px-3 py-2"
+            >
+              <span className="text-on-surface-variant">{t}</span>
+              <span className="text-success text-xs font-semibold">מאושר</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-on-surface-variant/70 text-center text-[10px]">תצוגה לדוגמה</p>
       </div>
 
       <div className="border-outline-variant/40 bg-surface-lowest shadow-ambient-lg absolute -start-2 top-16 -rotate-3 rounded-lg border p-3">
@@ -79,16 +108,6 @@ function HeroVisual() {
   );
 }
 
-function GridGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <rect x="3" y="3" width="8" height="8" rx="1.5" />
-      <rect x="13" y="3" width="8" height="8" rx="1.5" />
-      <rect x="3" y="13" width="8" height="8" rx="1.5" />
-      <rect x="13" y="13" width="8" height="8" rx="1.5" />
-    </svg>
-  );
-}
 function TrendGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
