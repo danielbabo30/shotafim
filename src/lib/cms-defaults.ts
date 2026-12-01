@@ -78,8 +78,8 @@ export const DEFAULT_FOOTER_TAGLINE =
   "המרקטפלייס הבטוח והמתקדם ביותר לחיבור בין מותגים ליוצרי תוכן ושטחי פרסום דיגיטליים.";
 
 export const DEFAULT_NEWSLETTER: NonNullable<SiteSetting["newsletter"]> = {
-  enabled: false,
-  heading: "הצטרף לניוזלטר",
-  text: "עדכונים חודשיים על הזדמנויות וקמפיינים חדשים.",
-  placeholder: "אימייל עסקי",
+  enabled: true,
+  heading: "הישאר מעודכן",
+  text: "מדריכים, תובנות שוק וכלים ליוצרים ומותגים — פעם בחודש, בלי ספאם.",
+  placeholder: "name@company.com",
 };

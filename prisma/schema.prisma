@@ -524,12 +524,12 @@ model BusinessProfile {
   updatedAt              DateTime                @updatedAt
   deletedAt              DateTime?
 
-  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  locations    BusinessLocation[]
-  categories   BusinessCategory[]
-  campaigns    Campaign[]
-  contracts    Contract[]
-  trackedSites TrackedSite[]
+  user           User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  locations      BusinessLocation[]
+  categories     BusinessCategory[]
+  campaigns      Campaign[]
+  contracts      Contract[]
+  trackedSites   TrackedSite[]
   channels       BusinessChannel[]
   socialConsents BusinessSocialConsent[]
 
@@ -1603,4 +1603,17 @@ model EnforcementAction {
 
   @@index([targetUserId])
   @@index([type])
+}
+
+/// מנויי ניוזלטר מתחתית האתר. אימייל ייחודי (באותיות קטנות); ההסכמה נרשמת בעת ההרשמה.
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  source         String    @default("footer")
+  consentedAt    DateTime  @default(now())
+  /// הסרה מרשימת התפוצה (בעתיד: קישור הסרה במייל)
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([createdAt])
 }
