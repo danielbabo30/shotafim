@@ -21,13 +21,7 @@ export function EscrowSteps({ escrow }: { escrow: Homepage["escrow"] }) {
             {steps.map((step, i) => (
               <li key={step.id ?? i} className="flex gap-5">
                 <div className="flex flex-col items-center">
-                  <span
-                    className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                      i === 0
-                        ? "bg-primary text-on-primary"
-                        : "border-outline-variant text-on-surface-variant border-2"
-                    }`}
-                  >
+                  <span className="bg-primary text-on-primary flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold">
                     {i + 1}
                   </span>
                   {i < steps.length - 1 && (
