@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/marketing/logo";
-import { ShieldCheckIcon } from "@/components/marketing/icons";
+import { PaymentMethods, TrustChips } from "@/components/marketing/payment-methods";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { CookieSettingsLink } from "@/components/consent/cookie-settings-link";
 import { getShellData } from "@/lib/cms";
@@ -17,14 +17,8 @@ export async function SiteFooter() {
           <div>
             <Logo siteName={siteName} logo={logo} size="xl" className="mb-5" />
             <p className="text-on-surface-variant text-sm leading-relaxed">{footer.tagline}</p>
-            <div className="border-outline-variant/60 bg-surface-lowest mt-5 flex items-start gap-3 rounded-lg border p-3">
-              <span className="bg-success-container text-success flex size-8 shrink-0 items-center justify-center rounded-full">
-                <ShieldCheckIcon className="size-4" />
-              </span>
-              <p className="text-on-surface-variant text-xs leading-relaxed">
-                התקציבים מוגנים בחשבון נאמנות ומשוחררים רק לאחר אישור התוצר.
-              </p>
-            </div>
+            <TrustChips />
+            <PaymentMethods />
           </div>
 
           {/* עמודות קישורים */}
