@@ -6,6 +6,9 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { NotFoundView } from "@/components/marketing/not-found-view";
 
+// כדי שההדר/פוטר (לוגו מה-CMS) לא יינעלו על מצב זמן-הבילד
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "העמוד לא נמצא",
 };

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { AuthPanel, Media } from "@/payload-types";
+import type { LogoImage } from "@/components/marketing/logo";
 import {
   WalletIcon,
   LockIcon,
@@ -20,7 +21,16 @@ const STEP_ICONS = {
  * הפאנל הצדדי הכהה של מסכי ההרשמה/כניסה — מיתוג, כותרת, וידג'ט נאמנות והמלצה.
  * כל התוכן מגיע מה-CMS (global `auth-panel`). מוסתר במובייל.
  */
-export function AuthSidePanel({ panel, siteName }: { panel: AuthPanelData; siteName: string }) {
+export function AuthSidePanel({
+  panel,
+  siteName,
+  logo = null,
+}: {
+  panel: AuthPanelData;
+  siteName: string;
+  /** לוגו האתר מה-CMS; בלעדיו — סימן + שם האתר */
+  logo?: LogoImage | null;
+}) {
   const steps = panel.metric.steps ?? [];
   const avatars = (panel.metric.trustAvatars ?? [])
     .map((a) => (typeof a.image === "object" ? a.image : null))
@@ -43,12 +53,24 @@ export function AuthSidePanel({ panel, siteName }: { panel: AuthPanelData; siteN
 
       {/* מיתוג + סטטוס */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="font-display inline-flex items-center gap-2 text-xl font-extrabold">
-          <span className="text-primary-fixed">
-            <WalletIcon className="size-6" />
+        {logo?.url ? (
+          // הלוגו כהה — על הפאנל הכהה מוצג בלבן
+          <Image
+            src={logo.url}
+            alt={logo.alt || siteName}
+            width={Math.round(44 * (logo.width && logo.height ? logo.width / logo.height : 4))}
+            height={44}
+            className="w-auto brightness-0 invert"
+            style={{ height: 44 }}
+          />
+        ) : (
+          <span className="font-display inline-flex items-center gap-2 text-xl font-extrabold">
+            <span className="text-primary-fixed">
+              <WalletIcon className="size-6" />
+            </span>
+            {siteName}
           </span>
-          {siteName}
-        </span>
+        )}
         {panel.statusLabel && (
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
             <span className="bg-success size-2 rounded-full" />

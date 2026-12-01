@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 import { auth, signIn } from "@/auth";
 import { hasEmail, hasGoogle } from "@/env";
-import { site } from "@/lib/site";
+import { Logo } from "@/components/marketing/logo";
+import { getShellData } from "@/lib/cms";
 import { safeRelativePath } from "@/lib/safe-redirect";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -22,13 +23,12 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
   if (session?.user) redirect(redirectTo);
 
   const noProviders = !hasGoogle && !hasEmail;
+  const shell = await getShellData();
 
   return (
     <div className="mx-auto flex min-h-full max-w-sm flex-1 flex-col justify-center gap-6 px-4 py-16">
       <div className="text-center">
-        <Link href="/" className="text-xl font-bold">
-          {site.name}
-        </Link>
+        <Logo siteName={shell.siteName} logo={shell.logo} size="lg" className="justify-center" />
         <h1 className="mt-1 text-sm font-normal text-black/60 dark:text-white/60">
           כניסה לאזור האישי
         </h1>

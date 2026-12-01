@@ -12,7 +12,7 @@ export async function AuthSplitScreen({ children }: { children: ReactNode }) {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <AuthSidePanel panel={panel} siteName={shell.siteName} />
+      <AuthSidePanel panel={panel} siteName={shell.siteName} logo={shell.logo} />
       <main className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
         <div className="mx-auto w-full max-w-xl">{children}</div>
       </main>

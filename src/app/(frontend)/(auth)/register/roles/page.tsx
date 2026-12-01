@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AuthProgress } from "@/components/auth/auth-progress";
 import { RoleSelection } from "@/components/auth/role-selection";
+import { Logo } from "@/components/marketing/logo";
 import { HelpIcon, BellIcon } from "@/components/marketing/icons";
 import { getRegisterRolesData } from "@/lib/register-roles";
 import { getShellData } from "@/lib/cms";
@@ -23,9 +23,7 @@ export default async function RegisterRolesPage() {
     <div className="flex min-h-screen flex-col">
       <nav className="border-outline-variant bg-surface-lowest sticky top-0 z-50 flex h-16 items-center justify-between px-4 sm:px-12">
         <div className="flex items-center gap-3">
-          <Link href="/" className="text-primary font-display text-lg font-extrabold">
-            {shell.siteName}
-          </Link>
+          <Logo siteName={shell.siteName} logo={shell.logo} size="sm" />
           <span className="border-outline-variant text-on-surface-variant border-s ps-3 text-sm">
             הגדרת חשבון
           </span>
