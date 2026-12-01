@@ -43,7 +43,7 @@ export default async function BusinessesDirectoryPage({
       <div>
         <h1 className="text-on-surface text-2xl font-bold">חיפוש עסקים</h1>
         <p className="text-on-surface-variant mt-1 max-w-2xl text-sm leading-relaxed">
-          חפשו עסקים פעילים במערכת לפי שם, קטגוריה או עיר, וצרו איתם קשר ישירות.
+          חפש עסקים פעילים במערכת לפי שם, קטגוריה או עיר, וצור איתם קשר ישירות.
         </p>
       </div>
 

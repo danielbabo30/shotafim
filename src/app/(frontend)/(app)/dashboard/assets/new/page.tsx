@@ -32,7 +32,7 @@ export default async function NewAdSpaceAssetPage() {
         </Link>
         <h1 className="text-on-surface text-2xl font-bold">הוספת נכס פרסום חדש</h1>
         <p className="text-on-surface-variant max-w-2xl text-sm leading-relaxed">
-          הגדירו מיקום, מפרט ותמחור. אחרי השמירה הנכס יופיע בקטלוג ומפרסמים יוכלו לשריין אותו ביומן.
+          הגדר מיקום, מפרט ותמחור. אחרי השמירה הנכס יופיע בקטלוג ומפרסמים יוכלו לשריין אותו ביומן.
         </p>
       </header>
 

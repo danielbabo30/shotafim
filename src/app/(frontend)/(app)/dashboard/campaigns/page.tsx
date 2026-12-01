@@ -66,8 +66,7 @@ export default async function CampaignsPage({
         <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm rounded-lg border border-dashed p-10 text-center">
           <h2 className="text-on-surface text-lg font-bold">עוד אין קמפיינים</h2>
           <p className="text-on-surface-variant mx-auto mt-2 max-w-md text-sm leading-relaxed">
-            צרו קמפיין ראשון: הגדירו יעד, תוצרים ותקציב — ופרסמו אותו לקבלת הצעות מיוצרים ומבעלי
-            שטחים.
+            צור קמפיין ראשון: הגדר יעד, תוצרים ותקציב — ופרסם אותו לקבלת הצעות מיוצרים ומבעלי שטחים.
           </p>
           <Link
             href="/dashboard/campaigns/new"

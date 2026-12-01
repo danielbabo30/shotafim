@@ -52,7 +52,7 @@ export function ApplyForm({
       </h2>
       {prefill && (
         <p className="bg-primary-fixed text-on-primary-fixed rounded-lg p-3 text-sm">
-          הוזמנת לקמפיין הזה. הפרטים מולאו מראש — עדכנו לפי הצורך ושלחו.
+          הוזמנת לקמפיין הזה. הפרטים מולאו מראש — עדכן לפי הצורך ושלח.
         </p>
       )}
 

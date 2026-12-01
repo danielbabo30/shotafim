@@ -38,13 +38,13 @@ export async function submitReview(
   const isPublic = formData.get("isPublic") === "on";
 
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-    return { error: "בחרו דירוג בין כוכב אחד לחמישה." };
+    return { error: "בחר דירוג בין כוכב אחד לחמישה." };
   }
   if (feedbackText.length > 2000) {
     return { error: "חוות הדעת ארוכה מדי (עד 2,000 תווים)." };
   }
   if (feedbackText.length < 3) {
-    return { error: "כתבו חוות דעת קצרה (לפחות כמה מילים)." };
+    return { error: "כתוב חוות דעת קצרה (לפחות כמה מילים)." };
   }
 
   const loaded = await loadReviewableContract(contractId, user.id);

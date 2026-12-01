@@ -115,7 +115,7 @@ export function BrandForm({
         </div>
       </SectionCard>
 
-      <SectionCard title="פרטים משפטיים" description="לא ניתנים לעריכה עצמאית — לעדכון פנו לתמיכה.">
+      <SectionCard title="פרטים משפטיים" description="לא ניתנים לעריכה עצמאית — לעדכון פנה לתמיכה.">
         <div className="grid gap-5 sm:grid-cols-2">
           <ReadOnlyField label="שם תאגיד / ישות משפטית" value={brand.legalName ?? "—"} />
           <ReadOnlyField label="ח.פ / עוסק מורשה" value={brand.companyId} />

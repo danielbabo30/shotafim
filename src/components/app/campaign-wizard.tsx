@@ -364,7 +364,7 @@ export function CampaignWizard({
                 disabled={locations.length === 0}
               >
                 <option value="">
-                  {locations.length === 0 ? "אין סניפים מוגדרים" : "בחרו סניף"}
+                  {locations.length === 0 ? "אין סניפים מוגדרים" : "בחר סניף"}
                 </option>
                 {locations.map((loc) => (
                   <option key={loc.id} value={loc.id}>
@@ -720,7 +720,7 @@ export function CampaignWizard({
                       className={fieldClass}
                     />
                     <p className="text-on-surface-variant mt-1.5 text-xs">
-                      הנחה אמיתית שיוצאת מהמרווח שלכם — נפרדת מהעמלה ליוצר.
+                      הנחה אמיתית שיוצאת מהמרווח שלך — נפרדת מהעמלה ליוצר.
                     </p>
                     <FieldError>{fieldErrors.couponDiscountPct}</FieldError>
                   </div>

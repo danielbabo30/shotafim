@@ -79,7 +79,7 @@ export const DEFAULT_FOOTER_TAGLINE =
 
 export const DEFAULT_NEWSLETTER: NonNullable<SiteSetting["newsletter"]> = {
   enabled: false,
-  heading: "הצטרפו לניוזלטר",
+  heading: "הצטרף לניוזלטר",
   text: "עדכונים חודשיים על הזדמנויות וקמפיינים חדשים.",
   placeholder: "אימייל עסקי",
 };

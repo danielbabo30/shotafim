@@ -56,7 +56,7 @@ export function ReserveAdSpaceDialog({
           </div>
 
           <p className="text-on-surface-variant text-sm leading-relaxed">
-            נפתח קמפיין ייעודי לשטח הזה ובעל השטח יקבל בקשת שריון לחלון שתבחרו. המחיר יוצע לפי מחיר
+            נפתח קמפיין ייעודי לשטח הזה ובעל השטח יקבל בקשת שריון לחלון שתבחר. המחיר יוצע לפי מחיר
             הבסיס וניתן למשא ומתן.
           </p>
 

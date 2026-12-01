@@ -19,7 +19,7 @@ function greeting(): string {
 /** כותרת לוח-הבקרה — ברכה לפי שעה + פעולת "דוח חודשי" */
 export function DashboardHeader({
   name,
-  subtitle = "הנה תמונת המצב של הפעילות שלכם היום.",
+  subtitle = "הנה תמונת המצב של הפעילות שלך היום.",
   action,
 }: {
   name: string | null;

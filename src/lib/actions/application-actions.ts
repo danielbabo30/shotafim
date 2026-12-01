@@ -103,7 +103,7 @@ export async function submitApplication(
     });
     if (!asset) return { status: "error", message: "השטח שנבחר אינו שלך." };
     if (!asset.isActive || asset.deletedAt) {
-      return { status: "error", message: "השטח שנבחר מושבת או נמחק — בחרו שטח פעיל." };
+      return { status: "error", message: "השטח שנבחר מושבת או נמחק — בחר שטח פעיל." };
     }
   }
 
@@ -560,8 +560,8 @@ export async function reserveAdSpace(
   const fieldErrors: Record<string, string> = {};
   const start = startRaw && !Number.isNaN(Date.parse(startRaw)) ? new Date(startRaw) : null;
   const end = endRaw && !Number.isNaN(Date.parse(endRaw)) ? new Date(endRaw) : null;
-  if (!start) fieldErrors.startDate = "בחרו תאריך התחלה";
-  if (!end) fieldErrors.endDate = "בחרו תאריך סיום";
+  if (!start) fieldErrors.startDate = "בחר תאריך התחלה";
+  if (!end) fieldErrors.endDate = "בחר תאריך סיום";
   if (start && end && end <= start) fieldErrors.endDate = "תאריך הסיום חייב להיות אחרי ההתחלה";
   if (start && !fieldErrors.startDate && start.getTime() < startOfToday().getTime()) {
     fieldErrors.startDate = "תאריך ההתחלה לא יכול להיות בעבר";
@@ -601,7 +601,7 @@ export async function reserveAdSpace(
   if (clash) {
     return {
       status: "error",
-      message: "השטח כבר משובץ בתאריכים המבוקשים. בחרו חלון אחר.",
+      message: "השטח כבר משובץ בתאריכים המבוקשים. בחר חלון אחר.",
       fieldErrors: { startDate: "החלון תפוס" },
     };
   }

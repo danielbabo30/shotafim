@@ -100,7 +100,7 @@ export async function rateLimitRequest(
   const res = await rateLimit(`${route}|${ip}${extraKey ? `|${extraKey}` : ""}`, limit, windowSec);
   if (res.ok) return null;
   return NextResponse.json(
-    { error: "יותר מדי בקשות. נסו שוב מאוחר יותר." },
+    { error: "יותר מדי בקשות. נסה שוב מאוחר יותר." },
     { status: 429, headers: { "Retry-After": String(res.retryAfterSec) } },
   );
 }

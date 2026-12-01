@@ -35,7 +35,7 @@ export async function sendMessage(
 
   // SEC-A-03: הגבלת קצב הודעות לפי משתמש
   if (await isRateLimited("message:send", 40, 60, user.id)) {
-    return { status: "error", message: "שולחים הודעות מהר מדי. נסו שוב בעוד רגע." };
+    return { status: "error", message: "אתה שולח הודעות מהר מדי. נסה שוב בעוד רגע." };
   }
 
   const participant = await prisma.conversationParticipant.findUnique({

@@ -87,7 +87,7 @@ export function MarketplaceBrowser({
           {visible.length === 0 ? (
             <div className="border-outline-variant text-on-surface-variant flex flex-col items-center gap-3 rounded-xl border border-dashed p-12 text-center">
               <UsersIcon className="text-outline size-8" />
-              <p className="text-sm">אין יוצרים שתואמים את הסינון. נסו להרחיב את הטווחים.</p>
+              <p className="text-sm">אין יוצרים שתואמים את הסינון. נסה להרחיב את הטווחים.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 2xl:grid-cols-3">

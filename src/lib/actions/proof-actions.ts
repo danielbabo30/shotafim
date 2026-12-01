@@ -28,14 +28,14 @@ export async function submitProofOfPlay(
   const proofType = String(formData.get("proofType") ?? "PHOTO_PROOF");
 
   if (await isRateLimited("proof:submit", 30, 600, user.id)) {
-    return { status: "error", message: "יותר מדי שליחות בזמן קצר. נסו שוב בעוד מספר דקות." };
+    return { status: "error", message: "יותר מדי שליחות בזמן קצר. נסה שוב בעוד מספר דקות." };
   }
 
   if (!(PROOF_TYPES as readonly string[]).includes(proofType)) {
     return { status: "error", message: "סוג הוכחה לא תקין." };
   }
   if (!/^https?:\/\/.+/i.test(fileUrl) || fileUrl.length > 500) {
-    return { status: "error", message: "הזינו קישור תקין להוכחה (מתחיל ב-http)." };
+    return { status: "error", message: "הזן קישור תקין להוכחה (מתחיל ב-http)." };
   }
   if (notes.length > 1000) {
     return { status: "error", message: "ההערה ארוכה מדי (עד 1,000 תווים)." };

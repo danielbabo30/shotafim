@@ -9,7 +9,7 @@ import { getSolutionsBrandsData } from "@/lib/solutions-brands";
 export const metadata: Metadata = {
   title: "פתרונות לעסקים ומפרסמים",
   description:
-    "נהלו קמפיינים משפיענים בביטחון מלא — ניהול קמפיינים חכם, תקציב מוגן בארנק נאמנות ותוצאות מדידות במקום אחד.",
+    "נהל קמפיינים משפיענים בביטחון מלא — ניהול קמפיינים חכם, תקציב מוגן בארנק נאמנות ותוצאות מדידות במקום אחד.",
 };
 
 export default async function SolutionsBrandsPage() {

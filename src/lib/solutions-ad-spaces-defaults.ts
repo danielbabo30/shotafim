@@ -12,7 +12,7 @@ export const DEFAULT_SOLUTIONS_AD_SPACES_HERO: SolutionsAdSpaces["hero"] = {
   badge: "לבעלי שטחי מדיה ומסכים",
   headingLead: "שטח פנוי הוא",
   headingHighlight: "הכנסה שלא נוצרה.",
-  body: "שלטי חוצות, מסכי LED, ניוזלטרים ופודקאסטים. מנהלים תפוסה, מקבלים הזמנות וסוגרים עסקאות מאותו מקום.",
+  body: "שלטי חוצות, מסכי LED, ניוזלטרים ופודקאסטים. נהל תפוסה, קבל הזמנות וסגור עסקאות מאותו מקום.",
   primaryCta: { label: "רשום שטח פרסום", href: "/sign-in" },
   secondaryCta: { label: "צפה במפת שטחים", href: "/explore" },
 };
@@ -57,7 +57,7 @@ export const DEFAULT_SOLUTIONS_AD_SPACES_WORKFLOW: SolutionsAdSpaces["workflow"]
     },
     {
       title: "קבלת הזמנות ואישור",
-      body: "מקבלים התראה על הזמנה, בודקים את החומרים ומאשרים בקליק.",
+      body: "קבל התראה על הזמנה, בדוק את החומרים ואשר בקליק.",
     },
     {
       title: "שידור וקבלת תשלום",

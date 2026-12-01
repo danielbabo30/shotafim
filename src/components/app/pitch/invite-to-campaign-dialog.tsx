@@ -63,7 +63,7 @@ export function InviteToCampaignDialog({
           </div>
 
           <p className="text-on-surface-variant text-sm leading-relaxed">
-            היוצר יקבל הזמנה להגיש הצעה לקמפיין שתבחרו. המחיר וזמן האספקה ימולאו מראש מהחבילה הזולה
+            היוצר יקבל הזמנה להגיש הצעה לקמפיין שתבחר. המחיר וזמן האספקה ימולאו מראש מהחבילה הזולה
             שלו וניתנים לשינוי בהגשה.
           </p>
 
@@ -78,7 +78,7 @@ export function InviteToCampaignDialog({
               htmlFor={campaignSelectId}
               className="text-on-surface mb-1 block text-sm font-semibold"
             >
-              בחרו קמפיין פתוח
+              בחר קמפיין פתוח
             </label>
             <select
               id={campaignSelectId}
@@ -88,7 +88,7 @@ export function InviteToCampaignDialog({
               defaultValue=""
             >
               <option value="" disabled>
-                — בחרו —
+                — בחר —
               </option>
               {openCampaigns.map((c) => (
                 <option key={c.id} value={c.id}>

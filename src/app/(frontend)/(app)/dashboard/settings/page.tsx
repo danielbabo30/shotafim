@@ -22,15 +22,15 @@ export const metadata: Metadata = { title: "הגדרות" };
 const OAUTH_PLATFORM_LABEL = { youtube: "יוטיוב", facebook: "פייסבוק / אינסטגרם" } as const;
 
 const OAUTH_ERROR_REASONS: Record<string, string> = {
-  "state-mismatch": "בקשת החיבור פגה או לא תקינה — נסו להתחבר שוב.",
-  "missing-code": "לא התקבל אישור מהפלטפורמה — נסו שוב.",
+  "state-mismatch": "בקשת החיבור פגה או לא תקינה — נסה להתחבר שוב.",
+  "missing-code": "לא התקבל אישור מהפלטפורמה — נסה שוב.",
   "not-configured": "החיבור לפלטפורמה אינו מוגדר כרגע.",
-  "token-exchange-failed": "החלפת ההרשאה נכשלה — נסו שוב.",
-  "no-refresh-token": "לא התקבלה הרשאה מתמשכת — אשרו את כל ההרשאות ונסו שוב.",
+  "token-exchange-failed": "החלפת ההרשאה נכשלה — נסה שוב.",
+  "no-refresh-token": "לא התקבלה הרשאה מתמשכת — אשר את כל ההרשאות ונסה שוב.",
   "channel-fetch-failed": "לא הצלחנו לקרוא את נתוני הערוץ.",
   "no-pages": "לא נמצא עמוד עסקי מחובר בחשבון.",
   "no-creator": "החיבור זמין לחשבון יוצר בלבד.",
-  "network-error": "תקלת תקשורת מול הפלטפורמה — נסו שוב בעוד רגע.",
+  "network-error": "תקלת תקשורת מול הפלטפורמה — נסה שוב בעוד רגע.",
 };
 
 /** משוב לחזרה מזרימת OAuth (?youtube= / ?facebook=) */
@@ -46,7 +46,7 @@ function oauthFeedback(sp: Record<string, string | undefined>) {
     }
     if (v === "error") {
       const reason = sp.reason ? OAUTH_ERROR_REASONS[sp.reason] : undefined;
-      return { tone: "error" as const, text: `החיבור ל${label} נכשל. ${reason ?? "נסו שוב."}` };
+      return { tone: "error" as const, text: `החיבור ל${label} נכשל. ${reason ?? "נסה שוב."}` };
     }
   }
   return null;

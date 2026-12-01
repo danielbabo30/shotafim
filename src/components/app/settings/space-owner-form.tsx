@@ -116,7 +116,7 @@ export function SpaceOwnerForm({ owner }: { owner: AdSpaceOwnerSettings }) {
         </div>
       </SectionCard>
 
-      <SectionCard title="זהות משפטית" description="לא ניתנים לעריכה עצמאית — לעדכון פנו לתמיכה.">
+      <SectionCard title="זהות משפטית" description="לא ניתנים לעריכה עצמאית — לעדכון פנה לתמיכה.">
         <div className="grid gap-5 sm:grid-cols-2">
           <ReadOnlyField label="שם תאגיד רשמי" value={owner.legalName} />
           <ReadOnlyField label="ח.פ / ע.מ" value={owner.companyId} />

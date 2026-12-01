@@ -84,10 +84,12 @@ function DashboardVisual() {
         {/* יתרה בארנק */}
         <div className="border-outline-variant/40 from-primary to-primary-container text-on-primary flex flex-col justify-between rounded-lg border-0 bg-gradient-to-br p-5">
           <span className="text-xs font-semibold opacity-90">יתרה זמינה למשיכה</span>
-          <span className="mt-3 text-3xl font-bold tracking-tight">₪48,756</span>
+          <bdi dir="ltr" className="mt-3 text-3xl font-bold tracking-tight">
+            ₪48,756
+          </bdi>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
             <TrendUpIcon className="size-3.5" />
-            8.1%+ החודש
+            <bdi dir="ltr">+8.1%</bdi> החודש
           </span>
         </div>
 
@@ -121,7 +123,9 @@ function DashboardVisual() {
                   </span>
                   <span className="text-on-surface-variant">{row.name}</span>
                 </span>
-                <span className="font-bold">+ {row.amount}</span>
+                <bdi dir="ltr" className="font-bold">
+                  +{row.amount}
+                </bdi>
               </li>
             ))}
           </ul>

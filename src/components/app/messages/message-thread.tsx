@@ -33,7 +33,7 @@ export function MessageThread({
         <span className="bg-surface-container text-on-surface-variant grid size-14 place-items-center rounded-full">
           <ChatIcon className="size-7" />
         </span>
-        <p className="text-sm">בחרו שיחה מהרשימה כדי להציג את ההתכתבות.</p>
+        <p className="text-sm">בחר שיחה מהרשימה כדי להציג את ההתכתבות.</p>
       </div>
     );
   }

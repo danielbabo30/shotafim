@@ -10,10 +10,10 @@ export function RosterCta() {
         aria-hidden
       />
       <h3 className="font-display text-on-primary-fixed relative mb-2 text-xl font-bold">
-        הזמינו יוצרים לרוסטר שלכם
+        הזמן יוצרים לרוסטר שלך
       </h3>
       <p className="text-on-surface-variant relative mb-4 text-sm">
-        בנו מאגר יוצרים מועדפים לגישה מהירה בקמפיינים עתידיים.
+        בנה מאגר יוצרים מועדפים לגישה מהירה בקמפיינים עתידיים.
       </p>
       <Link
         href="/dashboard/roster/invite" // -404: היעד לא קיים (VIS-03)

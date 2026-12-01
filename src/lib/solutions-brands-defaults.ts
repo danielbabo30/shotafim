@@ -10,15 +10,15 @@ type SolutionsBrandsData = Omit<SolutionsBrands, "id" | "updatedAt" | "createdAt
 
 export const DEFAULT_SOLUTIONS_BRANDS_HERO: SolutionsBrands["hero"] = {
   badge: "מיוחד לעסקים ומפרסמים",
-  headingLead: "משלמים על קמפיין?",
-  headingHighlight: "תראו מה הוא הביא.",
-  body: "מוצאים יוצר מתאים, סוגרים הסכם ברור ועוקבים אחרי המכירות במקום אחד. התקציב מוגן, והתוצרים מגיעים בזמן.",
-  primaryCta: { label: "הצטרפו כמותג", href: "/sign-in" },
+  headingLead: "משלם על קמפיין?",
+  headingHighlight: "תראה מה הוא הביא.",
+  body: "מצא יוצר מתאים, סגור הסכם ברור ועקוב אחרי המכירות במקום אחד. התקציב מוגן, והתוצרים מגיעים בזמן.",
+  primaryCta: { label: "הצטרף כמותג", href: "/sign-in" },
   secondaryCta: { label: "איך זה עובד?", href: "/how-it-works" },
 };
 
 export const DEFAULT_SOLUTIONS_BRANDS_STATS: NonNullable<SolutionsBrands["stats"]> = [
-  { value: "+1,200", label: "מותגים פעילים" },
+  { value: "1,200+", label: "מותגים פעילים" },
   { value: "98%", label: "שביעות רצון" },
   { value: "100%", label: "הגנת תקציב בנאמנות" },
 ];
@@ -29,7 +29,7 @@ export const DEFAULT_SOLUTIONS_BRANDS_SHOWCASE: SolutionsBrands["showcase"] = {
     {
       icon: "chart",
       title: "ניהול קמפיינים חכם",
-      body: "ביצועים, אישור תכנים ותשלומים באותו מסך. אתם שולטים בתקציב לאורך כל הדרך.",
+      body: "ביצועים, אישור תכנים ותשלומים באותו מסך. אתה שולט בתקציב לאורך כל הדרך.",
       points: [
         { text: "דשבורד ביצועים בזמן אמת" },
         { text: "תהליך אישור תוכן מובנה עם ניהול גרסאות" },
@@ -57,19 +57,19 @@ export const DEFAULT_SOLUTIONS_BRANDS_WORKFLOW: SolutionsBrands["workflow"] = {
     },
     {
       title: "בחירת יוצרים",
-      body: "סננו יוצרים לפי נתוני קהל אמיתיים ובחרו את המתאימים לקמפיין.",
+      body: "סנן יוצרים לפי נתוני קהל אמיתיים ובחר את המתאימים לקמפיין.",
     },
     {
       title: "אישור ושחרור תשלום",
-      body: "מאשרים את התוכן הסופי, והתשלום משתחרר ליוצר.",
+      body: "אשר את התוכן הסופי, והתשלום משתחרר ליוצר.",
     },
   ],
 };
 
 export const DEFAULT_SOLUTIONS_BRANDS_CTA: SolutionsBrands["cta"] = {
-  headingLead: "קמפיין הבא שלכם, עם מספרים ביד.",
-  body: "פותחים חשבון, מגדירים קמפיין ומתחילים לקבל הצעות.",
-  action: { label: "פתחו קמפיין", href: "/sign-in" },
+  headingLead: "הקמפיין הבא שלך, עם מספרים ביד.",
+  body: "פתח חשבון, הגדר קמפיין והתחל לקבל הצעות.",
+  action: { label: "פתח קמפיין", href: "/sign-in" },
 };
 
 export const DEFAULT_SOLUTIONS_BRANDS: SolutionsBrandsData = {

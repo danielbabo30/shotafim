@@ -146,7 +146,7 @@ export const SiteSettings: GlobalConfig = {
                   name: "heading",
                   label: { he: "כותרת" },
                   type: "text",
-                  defaultValue: "הצטרפו לניוזלטר",
+                  defaultValue: "הצטרף לניוזלטר",
                 },
                 {
                   name: "text",

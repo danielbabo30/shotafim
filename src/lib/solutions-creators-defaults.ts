@@ -29,7 +29,7 @@ export const DEFAULT_SOLUTIONS_CREATORS_SHOWCASE: SolutionsCreators["showcase"] 
     {
       icon: "workspace",
       title: "סביבת עבודה מקצועית",
-      body: "מעלים טיוטות, מקבלים הערות מסודרות ומאשרים. הכול נשמר במקום אחד, ולא הולך לאיבוד בוואטסאפ.",
+      body: "העלה טיוטות, קבל הערות מסודרות ואשר. הכול נשמר במקום אחד, ולא הולך לאיבוד בוואטסאפ.",
     },
     {
       icon: "wallet",
@@ -45,15 +45,15 @@ export const DEFAULT_SOLUTIONS_CREATORS_WORKFLOW: SolutionsCreators["workflow"] 
   steps: [
     {
       title: "חיבור רשתות וכרטיס ביקור דיגיטלי",
-      body: "מחברים את הרשתות, והמותגים רואים עוקבים ונתוני קהל אמיתיים.",
+      body: "חבר את הרשתות, והמותגים יראו עוקבים ונתוני קהל אמיתיים.",
     },
     {
       title: "קבלת קמפיינים והסכמה על תנאים",
-      body: "מקבלים הצעות שמתאימות לך. מסכמים תקציב, והכסף מופקד לפני שמתחילים.",
+      body: "קבל הצעות שמתאימות לך. סכם תקציב, והכסף יופקד לפני שתתחיל.",
     },
     {
       title: "העלאת תוכן ומשיכת הכסף",
-      body: "מעלים את התוכן לאישור. כשהוא מאושר, הכסף משתחרר אליך.",
+      body: "העלה את התוכן לאישור. כשהוא מאושר, הכסף משתחרר אליך.",
     },
   ],
 };
@@ -61,7 +61,7 @@ export const DEFAULT_SOLUTIONS_CREATORS_WORKFLOW: SolutionsCreators["workflow"] 
 export const DEFAULT_SOLUTIONS_CREATORS_CTA: SolutionsCreators["cta"] = {
   headingLead: "פחות רדיפה אחרי תשלומים.",
   headingTail: "יותר זמן ליצור.",
-  body: "פותחים פרופיל, מחברים רשתות ומתחילים לקבל הצעות.",
+  body: "פתח פרופיל, חבר רשתות והתחל לקבל הצעות.",
   action: { label: "פתח פרופיל יוצר חינם", href: "/sign-in" },
 };
 

@@ -12,7 +12,7 @@ export const DEFAULT_CONTACT_HERO: ContactPage["hero"] = {
   headingLead: "נשמח ",
   headingHighlight: "לשמוע ממך",
   headingTail: null,
-  body: "שאלה על הפלטפורמה, רעיון לשיתוף פעולה או צורך בתמיכה — מלאו את הטופס ונחזור אליכם בתוך יום עסקים אחד.",
+  body: "שאלה על הפלטפורמה, רעיון לשיתוף פעולה או צורך בתמיכה — מלא את הטופס ונחזור אליך בתוך יום עסקים אחד.",
 };
 
 export const DEFAULT_CONTACT_FORM: ContactPage["form"] = {
@@ -20,7 +20,7 @@ export const DEFAULT_CONTACT_FORM: ContactPage["form"] = {
   note: "הטופס להדגמה בלבד — פניות עדיין אינן נשלחות או נשמרות. חיבור למערכת הפניות יתווסף בהמשך.",
   submitLabel: "שליחת הפנייה",
   successTitle: "הפנייה נקלטה",
-  successBody: "תודה! נחזור אליכם בתוך יום עסקים אחד.",
+  successBody: "תודה! נחזור אליך בתוך יום עסקים אחד.",
   subjects: [
     { label: "שאלה כללית" },
     { label: "תמיכה טכנית" },

@@ -113,7 +113,7 @@ export const campaignFormSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["compensationModel"],
-        message: "מודל תגמול משולב עדיין לא זמין — בחרו תשלום קבוע או תשלום פר רכישה",
+        message: "מודל תגמול משולב עדיין לא זמין — בחר תשלום קבוע או תשלום פר רכישה",
       });
     }
     // קמפיין שטחי פרסום בלבד לא מקבל תוצרי יוצר
@@ -121,7 +121,7 @@ export const campaignFormSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["deliverables"],
-        message: "קמפיין לשטחי פרסום אינו כולל תוצרי יוצר — הסירו את התוצרים או בחרו סוג אחר",
+        message: "קמפיין לשטחי פרסום אינו כולל תוצרי יוצר — הסר את התוצרים או בחר סוג אחר",
       });
     }
     if (v.intent === "publish") {
@@ -136,7 +136,7 @@ export const campaignFormSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["deliverables"],
-          message: "בחרו לפחות תוצר אחד",
+          message: "בחר לפחות תוצר אחד",
         });
       }
       // בשותפות מבוססת-ביצועים אין תקציב קבוע מראש — הפיקדון נגזר מתנאי השותפות.

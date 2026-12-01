@@ -71,7 +71,7 @@ export function GuideExplorer({ groups }: { groups: GuideCategoryGroup[] }) {
         </div>
       ) : (
         <p className="text-on-surface-variant py-12 text-center">
-          לא נמצאו מדריכים לחיפוש הזה. נסו מונח אחר או פנו לתמיכה.
+          לא נמצאו מדריכים לחיפוש הזה. נסה מונח אחר או פנה לתמיכה.
         </p>
       )}
     </div>

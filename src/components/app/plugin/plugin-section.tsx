@@ -4,10 +4,10 @@ import { PluginDownloadCard } from "@/components/app/plugin/plugin-download-card
 import { StoreConnectPanel } from "@/components/app/plugin/store-connect-panel";
 
 const STEPS = [
-  "הורידו את קובץ ה-ZIP של התוסף מהכפתור למעלה.",
-  "בחנות: תוספים ◂ הוסף תוסף ◂ העלה תוסף ← בחרו את הקובץ והפעילו. דורש ש-WooCommerce יהיה פעיל.",
-  "צרו קוד צימוד עבור כתובת החנות שלכם (בהמשך הסעיף).",
-  "בחנות: WooCommerce ◂ BridgeAd ← הדביקו את קוד הצימוד ולחצו “בדיקת חיבור”.",
+  "הורד את קובץ ה-ZIP של התוסף מהכפתור למעלה.",
+  "בחנות: תוספים ◂ הוסף תוסף ◂ העלה תוסף ← בחר את הקובץ והפעל. דורש ש-WooCommerce יהיה פעיל.",
+  "צור קוד צימוד עבור כתובת החנות שלך (בהמשך הסעיף).",
+  "בחנות: WooCommerce ◂ BridgeAd ← הדבק את קוד הצימוד ולחץ “בדיקת חיבור”.",
   "מרגע זה כל קליק ורכישה דרך קישורי השיוך והקופונים של היוצרים נדגמים אוטומטית ומופיעים בחדר העבודה.",
 ];
 
@@ -23,7 +23,7 @@ export async function PluginSection() {
       <div>
         <h2 className="text-on-surface text-lg font-bold">תוסף מעקב ל-WooCommerce</h2>
         <p className="text-on-surface-variant mt-1 max-w-2xl text-sm leading-relaxed">
-          לשותפויות “תשלום פר רכישה” — התוסף מחבר את חנות ה-WooCommerce שלכם ל-BridgeAd ודוגם
+          לשותפויות “תשלום פר רכישה” — התוסף מחבר את חנות ה-WooCommerce שלך ל-BridgeAd ודוגם
           אוטומטית את המכירות שכל יוצר הביא. הנתונים מגיעים ישירות מהחנות ואינם ניתנים לעריכה.
         </p>
       </div>

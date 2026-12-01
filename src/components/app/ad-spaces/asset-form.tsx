@@ -209,7 +209,7 @@ export function AssetForm({
                 defaultValue={values.cityId}
                 className={fieldClass}
               >
-                <option value="">בחרו עיר</option>
+                <option value="">בחר עיר</option>
                 {cities.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.nameHe}
@@ -387,7 +387,7 @@ export function AssetForm({
 
       <SectionCard
         title="תמונות"
-        description="קישורי URL לתמונות הנכס. אין כרגע העלאת קבצים — הדביקו קישור ציבורי."
+        description="קישורי URL לתמונות הנכס. אין כרגע העלאת קבצים — הדבק קישור ציבורי."
       >
         <div className="flex flex-col gap-3">
           {images.map((url, i) => (

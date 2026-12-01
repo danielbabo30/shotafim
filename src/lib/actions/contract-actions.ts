@@ -137,7 +137,7 @@ export async function submitDeliverable(
 
   // SEC-A-03: מגבלת העלאות לפי משתמש
   if (await isRateLimited("deliverable:upload", 20, 600, user.id)) {
-    return { status: "error", message: "יותר מדי העלאות בזמן קצר. נסו שוב בעוד מספר דקות." };
+    return { status: "error", message: "יותר מדי העלאות בזמן קצר. נסה שוב בעוד מספר דקות." };
   }
 
   if (contract.status !== "ACTIVE") {
@@ -147,7 +147,7 @@ export async function submitDeliverable(
     return { status: "error", message: `ההערות ארוכות מדי (עד ${MAX_NOTES_LENGTH} תווים).` };
   }
   if (!hasFile && (!fileUrl || !isUrl(fileUrl))) {
-    return { status: "error", message: "צרפו קובץ או הזינו קישור תקין (מתחיל ב-http)." };
+    return { status: "error", message: "צרף קובץ או הזן קישור תקין (מתחיל ב-http)." };
   }
 
   let submissionFileUrl = fileUrl;
@@ -164,7 +164,7 @@ export async function submitDeliverable(
 
     const bytes = Buffer.from(await file.arrayBuffer());
     if (!bytesMatchMime(bytes, file.type)) {
-      return { status: "error", message: "תוכן הקובץ אינו תואם לסוג שלו — העלו קובץ תקין." };
+      return { status: "error", message: "תוכן הקובץ אינו תואם לסוג שלו — העלה קובץ תקין." };
     }
     const checksum = createHash("sha256").update(bytes).digest("hex");
 
@@ -217,7 +217,7 @@ export async function submitDeliverable(
   revalidateRoom(contract.id);
   const shippingNudge =
     contract.campaign.hasPhysicalProduct && !contract.shipping
-      ? " שימו לב: טרם עדכנתם כתובת משלוח למוצר הפיזי."
+      ? " שים לב: טרם עדכנת כתובת משלוח למוצר הפיזי."
       : "";
   return {
     status: "success",
@@ -469,7 +469,7 @@ export async function sendRoomMessage(
   const { user, contract } = loaded;
 
   if (await isRateLimited("room:message", 40, 60, user.id)) {
-    return { status: "error", message: "שולחים הודעות מהר מדי. נסו שוב בעוד רגע." };
+    return { status: "error", message: "אתה שולח הודעות מהר מדי. נסה שוב בעוד רגע." };
   }
 
   let conversationId = contract.conversations[0]?.id;

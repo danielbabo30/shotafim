@@ -151,7 +151,7 @@ export function BusinessDirectoryEmptyState({ className }: { className?: string 
       </div>
       <h3 className="text-on-surface text-lg font-bold">לא נמצאו עסקים</h3>
       <p className="text-on-surface-variant max-w-sm text-sm leading-relaxed">
-        נסו לשנות את מילות החיפוש, לבחור קטגוריה אחרת או להסיר את סינון העיר.
+        נסה לשנות את מילות החיפוש, לבחור קטגוריה אחרת או להסיר את סינון העיר.
       </p>
     </div>
   );

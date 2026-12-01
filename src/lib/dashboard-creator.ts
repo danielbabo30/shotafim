@@ -288,7 +288,7 @@ export const getCreatorDashboardData = cache(async (): Promise<CreatorDashboardD
   const headlineHint =
     hintParts.length > 0
       ? `יש לך ${hintParts.join(" ו-")}.`
-      : "אין משימות דחופות כרגע — עיינו בקמפיינים החדשים.";
+      : "אין משימות דחופות כרגע — עיין בקמפיינים החדשים.";
 
   return {
     name: profile?.displayName ?? user.name,

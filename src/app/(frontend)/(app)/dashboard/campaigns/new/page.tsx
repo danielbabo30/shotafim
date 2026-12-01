@@ -18,7 +18,7 @@ export default async function NewCampaignPage() {
       <header className="text-center">
         <h1 className="text-on-surface text-3xl font-bold">יצירת קמפיין חדש</h1>
         <p className="text-on-surface-variant mt-2 text-sm">
-          הגדירו את יעד הקמפיין, התוצרים והתקציב — ואז שמרו כטיוטה או פרסמו לקבלת הצעות.
+          הגדר את יעד הקמפיין, התוצרים והתקציב — ואז שמור כטיוטה או פרסם לקבלת הצעות.
         </p>
       </header>
 
@@ -29,7 +29,7 @@ export default async function NewCampaignPage() {
           <h2 className="text-on-surface text-lg font-bold">צריך קודם פרופיל עסקי</h2>
           <p className="text-on-surface-variant mt-2 text-sm leading-relaxed">
             כדי ליצור קמפיין יש להשלים את פרופיל העסק (שם, ח.פ, סניפים). מסך הגדרת הפרופיל נמצא
-            בבנייה — לאחר שיושלם תוכלו לחזור לכאן.
+            בבנייה — לאחר שיושלם תוכל לחזור לכאן.
           </p>
           <Link
             href="/dashboard"

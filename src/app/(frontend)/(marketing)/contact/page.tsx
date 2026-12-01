@@ -7,7 +7,7 @@ import { getCompanyInfo } from "@/lib/company-info";
 export const metadata: Metadata = {
   title: "צור קשר",
   description:
-    "יש לכם שאלה על הפלטפורמה, רעיון לשיתוף פעולה או צורך בתמיכה? שלחו לנו פנייה ונחזור אליכם בהקדם.",
+    "יש לך שאלה על הפלטפורמה, רעיון לשיתוף פעולה או צורך בתמיכה? שלח לנו פנייה ונחזור אליך בהקדם.",
 };
 
 export default async function ContactPage() {

@@ -43,7 +43,7 @@ export async function openDispute(
   const description = String(formData.get("description") ?? "").trim();
 
   if (await isRateLimited("dispute:open", 10, 3600, user.id)) {
-    return { status: "error", message: "יותר מדי פניות בזמן קצר. נסו שוב מאוחר יותר." };
+    return { status: "error", message: "יותר מדי פניות בזמן קצר. נסה שוב מאוחר יותר." };
   }
 
   if (!isDisputeReason(reason)) {

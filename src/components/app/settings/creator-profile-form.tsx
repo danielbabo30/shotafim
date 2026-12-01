@@ -127,7 +127,7 @@ export function CreatorProfileForm({
         </div>
       </SectionCard>
 
-      <SectionCard title="זהות ומס" description="לא ניתנים לעריכה עצמאית — לעדכון פנו לתמיכה.">
+      <SectionCard title="זהות ומס" description="לא ניתנים לעריכה עצמאית — לעדכון פנה לתמיכה.">
         <div className="grid gap-5 sm:grid-cols-2">
           <ReadOnlyField label="שם מלא לפי ת.ז" value={creator.legalFullName} />
           <ReadOnlyField label="מספר ת.ז / ע.מ" value={creator.idNumber} />

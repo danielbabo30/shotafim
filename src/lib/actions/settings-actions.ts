@@ -72,7 +72,7 @@ function fieldErrorsFrom(err: ZodError): Record<string, string> {
 }
 
 /** SEC-A-14: הודעה אחידה — לא חושפת איזה נתון כבר קיים במערכת. */
-const DUPLICATE_MESSAGE = "לא ניתן לשמור את הפרט הזה. אם הוא שלך — פנו לתמיכה.";
+const DUPLICATE_MESSAGE = "לא ניתן לשמור את הפרט הזה. אם הוא שלך — פנה לתמיכה.";
 
 const bankSchema = z.object({
   bank: z.string().trim().max(120).optional().default(""),
@@ -371,7 +371,7 @@ export async function uploadCreatorImage(
   }
 
   if (await isRateLimited("profile-image:upload", 20, 600, user.id)) {
-    return { status: "error", message: "יותר מדי העלאות בזמן קצר. נסו שוב בעוד מספר דקות." };
+    return { status: "error", message: "יותר מדי העלאות בזמן קצר. נסה שוב בעוד מספר דקות." };
   }
 
   const field = formData.get("field");

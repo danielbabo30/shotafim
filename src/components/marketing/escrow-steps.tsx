@@ -64,7 +64,9 @@ function EscrowVisual() {
           <div className="bg-surface-container h-2 w-3/4 rounded-full" />
         </div>
         <div className="border-outline-variant/30 mt-3 flex items-center justify-between border-t pt-3">
-          <span className="text-sm font-bold">₪18,000</span>
+          <bdi dir="ltr" className="text-sm font-bold">
+            ₪18,000
+          </bdi>
           <span className="bg-success-container text-success rounded px-2 py-0.5 text-xs font-semibold">
             מומן
           </span>
@@ -100,7 +102,9 @@ function EscrowVisual() {
         </div>
         <div className="border-outline-variant/30 bg-surface-low flex items-center justify-between rounded-lg border px-3 py-2">
           <span className="text-on-surface-variant text-xs font-semibold">חשבון יוצר</span>
-          <span className="text-sm font-bold">+ ₪18,000</span>
+          <bdi dir="ltr" className="text-sm font-bold">
+            +₪18,000
+          </bdi>
         </div>
       </div>
     </div>

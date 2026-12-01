@@ -66,8 +66,8 @@ export default async function MyAdSpacesPage({
         <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm rounded-lg border border-dashed p-10 text-center">
           <h2 className="text-on-surface text-lg font-bold">עוד אין שטחי פרסום</h2>
           <p className="text-on-surface-variant mx-auto mt-2 max-w-md text-sm leading-relaxed">
-            הוסיפו את נכס המדיה הראשון שלכם — מיקום, מפרט טכני ותמחור — כדי שמפרסמים יוכלו למצוא
-            אותו ולשריין אותו ביומן.
+            הוסף את נכס המדיה הראשון שלך — מיקום, מפרט טכני ותמחור — כדי שמפרסמים יוכלו למצוא אותו
+            ולשריין אותו ביומן.
           </p>
           <Link
             href="/dashboard/assets/new"

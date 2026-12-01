@@ -21,7 +21,7 @@ export function CampaignList({ campaigns }: { campaigns: CampaignRow[] }) {
       <div className="border-outline-variant bg-surface-lowest shadow-ambient-sm divide-outline-variant divide-y overflow-hidden rounded-xl border">
         {campaigns.length === 0 ? (
           <p className="text-on-surface-variant p-8 text-center text-sm">
-            אין קמפיינים פעילים. פתחו קמפיין חדש כדי להתחיל.
+            אין קמפיינים פעילים. פתח קמפיין חדש כדי להתחיל.
           </p>
         ) : (
           campaigns.map((c) => (

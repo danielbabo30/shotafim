@@ -25,7 +25,7 @@ export default async function MarketplacePage() {
           חיבור ליוצרים ומשפיענים
         </h1>
         <p className="text-on-surface-variant text-sm">
-          סננו לפי תחום, פלטפורמה, טווח עוקבים ותקציב — והזמינו יוצרים ישירות לקמפיין פעיל.
+          סנן לפי תחום, פלטפורמה, טווח עוקבים ותקציב — והזמן יוצרים ישירות לקמפיין פעיל.
         </p>
       </header>
 

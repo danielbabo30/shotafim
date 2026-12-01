@@ -136,7 +136,7 @@ export function AdSpaceExplorer({
 
           {filtered.length === 0 && (
             <div className="border-outline-variant bg-surface-lowest text-on-surface-variant rounded-xl border p-10 text-center text-sm">
-              לא נמצאו שטחי פרסום בסינון הנוכחי. נסו להרחיב את החיפוש.
+              לא נמצאו שטחי פרסום בסינון הנוכחי. נסה להרחיב את החיפוש.
             </div>
           )}
         </div>

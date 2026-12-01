@@ -10,7 +10,7 @@ export const DEFAULT_HOMEPAGE_HERO: Homepage["hero"] = {
   headingLead: "פרסום שאפשר למדוד. ",
   headingHighlight: "שותפים שאפשר לסמוך עליהם.",
   headingTail: "",
-  body: "מקום אחד שבו עסקים מוצאים יוצרים ושטחי פרסום, סוגרים הסכם ברור ורואים מה הקמפיין באמת הביא. בלי ניחושים ובלי מרדף.",
+  body: "מקום אחד שבו אתה מוצא יוצרים ושטחי פרסום, סוגר הסכם ברור ורואה מה הקמפיין באמת הביא. בלי ניחושים ובלי מרדף.",
   primaryCta: { label: "אני רוצה לפרסם", href: "/solutions/brands" },
   secondaryCta: { label: "יש לי קהל או שטח", href: "/solutions/creators" },
 };
@@ -27,33 +27,33 @@ export const DEFAULT_HOMEPAGE_ROLES_SUBHEADING =
 
 export const DEFAULT_HOMEPAGE_BRAND_CARD: Homepage["brandCard"] = {
   title: "למותגים",
-  body: "מצאו יוצרים ושטחי פרסום לפי נתוני קהל אמיתיים, נהלו את כל הקמפיינים במקום אחד, וראו כמה מכירות כל אחד הביא.",
+  body: "מצא יוצרים ושטחי פרסום לפי נתוני קהל אמיתיים, נהל את כל הקמפיינים במקום אחד, וראה כמה מכירות כל אחד הביא.",
   features: [
     { text: "סינון מתקדם מבוסס AI" },
     { text: "ניהול קמפיינים בכמות גדולה" },
     { text: "מעקב מכירות והחזר השקעה" },
     { text: "דוחות מותאמים אישית" },
   ],
-  cta: { label: "גלו כלי מותג", href: "/solutions/brands" },
+  cta: { label: "גלה כלי מותג", href: "/solutions/brands" },
 };
 
 export const DEFAULT_HOMEPAGE_INFLUENCER_CARD: Homepage["influencerCard"] = {
   badge: "פופולרי",
   title: "למשפיענים",
-  body: "הקהל שלכם שווה כסף. קבלו הצעות ממותגים אמיתיים, סגרו תנאים בכתב, ותעבדו בלי לרדוף אחרי תשלום.",
+  body: "הקהל שלך שווה כסף. קבל הצעות ממותגים אמיתיים, סגור תנאים בכתב, ועבוד בלי לרדוף אחרי תשלום.",
   features: [
     { text: "הצעות מותג מאומתות" },
     { text: "תשלומים מובטחים" },
-    { text: "כרטיס ביקור דיגיטלי עם הנתונים שלכם" },
+    { text: "כרטיס ביקור דיגיטלי עם הנתונים שלך" },
   ],
   cta: { label: "קליטת יוצרים", href: "/solutions/creators" },
 };
 
 export const DEFAULT_HOMEPAGE_SPACE_CARD: Homepage["spaceCard"] = {
   title: "לבעלי שטחים",
-  body: "שלט, מסך, ניוזלטר או חלל פיזי? הוסיפו אותו פעם אחת, קבעו מחיר, וקבלו הזמנות בלי כפילויות ובלי טלפונים.",
+  body: "שלט, מסך, ניוזלטר או חלל פיזי? הוסף אותו פעם אחת, קבע מחיר, וקבל הזמנות בלי כפילויות ובלי טלפונים.",
   tags: [{ text: "ניהול מלאי" }, { text: "תמחור דינמי" }],
-  cta: { label: "רשמו שטח", href: "/solutions/ad-spaces" },
+  cta: { label: "רשום שטח", href: "/solutions/ad-spaces" },
 };
 
 export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
