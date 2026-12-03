@@ -8,7 +8,6 @@ import { DashboardHeader } from "@/components/app/dashboard/dashboard-header";
 import { KpiCard } from "@/components/app/dashboard/kpi-card";
 import { CampaignList } from "@/components/app/dashboard/campaign-list";
 import { EscrowLedger } from "@/components/app/dashboard/escrow-ledger";
-import { RosterCta } from "@/components/app/dashboard/roster-cta";
 import { getBrandDashboardData, formatShekels } from "@/lib/dashboard-brand";
 import { arePaymentsEnabled } from "@/lib/payments-gate";
 import type { AppUser } from "@/lib/app-user";
@@ -68,7 +67,6 @@ export async function BrandDashboard({ user }: { user: AppUser }) {
         </div>
         <div className="flex flex-col gap-6 lg:col-span-4">
           {showPayments && <EscrowLedger entries={ledger} />}
-          <RosterCta />
         </div>
       </div>
     </div>
