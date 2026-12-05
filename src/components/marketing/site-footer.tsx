@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/marketing/logo";
+import { PaymentMethods, TrustChips } from "@/components/marketing/payment-methods";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
+import { CookieSettingsLink } from "@/components/consent/cookie-settings-link";
 import { getShellData } from "@/lib/cms";
 
 export async function SiteFooter() {
@@ -13,8 +15,10 @@ export async function SiteFooter() {
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-4">
           {/* מיתוג */}
           <div>
-            <Logo siteName={siteName} logo={logo} size="sm" className="mb-5" />
+            <Logo siteName={siteName} logo={logo} size="xl" className="mb-5" />
             <p className="text-on-surface-variant text-sm leading-relaxed">{footer.tagline}</p>
+            <TrustChips />
+            <PaymentMethods />
           </div>
 
           {/* עמודות קישורים */}
@@ -28,7 +32,7 @@ export async function SiteFooter() {
                   <li key={j}>
                     <Link
                       href={link.href}
-                      className="text-on-surface-variant hover:text-primary text-sm transition-colors"
+                      className="text-on-surface-variant hover:text-primary -my-1.5 inline-flex min-h-11 items-center text-sm transition-colors md:min-h-0 md:py-0"
                     >
                       {link.label}
                     </Link>
@@ -52,11 +56,12 @@ export async function SiteFooter() {
               <Link
                 key={i}
                 href={link.href}
-                className="text-on-surface-variant hover:text-primary text-xs transition-colors"
+                className="text-on-surface-variant hover:text-primary inline-flex min-h-11 items-center text-xs transition-colors md:min-h-0"
               >
                 {link.label}
               </Link>
             ))}
+            <CookieSettingsLink className="text-on-surface-variant hover:text-primary inline-flex min-h-11 items-center text-xs transition-colors md:min-h-0" />
           </div>
         </div>
       </Container>

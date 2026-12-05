@@ -9,7 +9,7 @@ import { getSolutionsAdSpacesData } from "@/lib/solutions-ad-spaces";
 export const metadata: Metadata = {
   title: "פתרונות לבעלי שטחי פרסום",
   description:
-    "בעלי שלטי חוצות, מסכי LED, ניוזלטרים ופודקאסטים — נהלו תפוסה, שבצו קמפיינים והפכו שטחים פנויים להכנסה קבועה, עם אימות חשיפה ותשלום מאובטח.",
+    "בעלי שלטי חוצות, מסכי LED, ניוזלטרים ופודקאסטים — נהל תפוסה, שבץ קמפיינים והפוך שטחים פנויים להכנסה קבועה, עם אימות חשיפה ותשלום מאובטח.",
 };
 
 export default async function SolutionsAdSpacesPage() {

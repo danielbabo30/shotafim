@@ -7,9 +7,9 @@ import type { CompanyInfo } from "@/payload-types";
 type CompanyData = Omit<CompanyInfo, "id" | "updatedAt" | "createdAt">;
 
 export const DEFAULT_COMPANY_INFO: CompanyData = {
-  legalName: "שותפים בע״מ",
+  legalName: "BridgeAd בע״מ",
   registrationNumber: null,
-  email: "hello@shutafim.co.il",
+  email: "hello@bridgead.co.il",
   supportEmail: null,
   phone: "03-000-0000",
   whatsapp: null,

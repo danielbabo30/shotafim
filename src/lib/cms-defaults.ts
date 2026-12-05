@@ -8,7 +8,7 @@ import type { MainNavigation, SiteSetting } from "@/payload-types";
 export const DEFAULT_AUTH: NonNullable<SiteSetting["auth"]> = {
   personalAreaUrl: "/dashboard",
   loginUrl: "/sign-in",
-  signupUrl: "/sign-in",
+  signupUrl: "/register",
   loginLabel: "התחברות",
   signupLabel: "הרשמה למערכת",
   loggedInLabel: "האזור האישי",
@@ -37,10 +37,8 @@ export const DEFAULT_NAV_ITEMS: NonNullable<MainNavigation["items"]> = [
       },
     ],
   },
-  { label: "מאגר יוצרים", type: "link", href: "/explore/creators" },
   { label: "מדריכים", type: "link", href: "/guides" },
   { label: "מאמרים", type: "link", href: "/resources/blog" },
-  { label: "תמחור", type: "link", href: "/pricing" },
 ];
 
 export const DEFAULT_FOOTER_COLUMNS: NonNullable<SiteSetting["footerColumns"]> = [
@@ -50,17 +48,14 @@ export const DEFAULT_FOOTER_COLUMNS: NonNullable<SiteSetting["footerColumns"]> =
       { label: "איך זה עובד", href: "/how-it-works" },
       { label: "פתרונות לעסקים", href: "/solutions/brands" },
       { label: "מדריך ליוצרים", href: "/solutions/creators" },
-      { label: "תמחור", href: "/pricing" },
     ],
   },
   {
     heading: "חברה",
     links: [
-      { label: "אודותינו", href: "/about" },
       { label: "צור קשר", href: "/contact" },
       { label: "מרכז העזרה והמדריכים", href: "/guides" },
       { label: "בלוג ומשאבים", href: "/resources/blog" },
-      { label: "סיפורי הצלחה", href: "/resources/case-studies" },
     ],
   },
 ];
@@ -72,14 +67,14 @@ export const DEFAULT_LEGAL_LINKS: NonNullable<SiteSetting["legalLinks"]> = [
   { label: "מדיניות קובצי Cookie", href: "/legal/cookies" },
 ];
 
-export const DEFAULT_SITE_NAME = "שותפים";
+export const DEFAULT_SITE_NAME = "BridgeAd";
 
 export const DEFAULT_FOOTER_TAGLINE =
   "המרקטפלייס הבטוח והמתקדם ביותר לחיבור בין מותגים ליוצרי תוכן ושטחי פרסום דיגיטליים.";
 
 export const DEFAULT_NEWSLETTER: NonNullable<SiteSetting["newsletter"]> = {
   enabled: true,
-  heading: "הצטרפו לניוזלטר",
-  text: "עדכונים חודשיים על הזדמנויות וקמפיינים חדשים.",
-  placeholder: "אימייל עסקי",
+  heading: "הישאר מעודכן",
+  text: "מדריכים, תובנות שוק וכלים ליוצרים ומותגים — פעם בחודש, בלי ספאם.",
+  placeholder: "name@company.com",
 };

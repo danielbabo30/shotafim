@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { requireActiveUser, requireRole } from "@/lib/app-user";
+import { getPartnerCategoriesForScope } from "@/lib/partner-categories-query";
+import { getMarketplaceCreators } from "@/lib/marketplace-query";
+import { listBrandOpenCampaigns } from "@/lib/campaigns";
+import { MarketplaceBrowser } from "@/components/app/marketplace/marketplace-browser";
+
+export const metadata: Metadata = { title: "מרקטפלייס יוצרים" };
+
+export default async function MarketplacePage() {
+  const user = await requireActiveUser();
+
+  requireRole(user, ["brand"]);
+
+  const [creators, categories, openCampaigns] = await Promise.all([
+    getMarketplaceCreators(),
+    getPartnerCategoriesForScope("CREATOR"),
+    listBrandOpenCampaigns("CREATOR"),
+  ]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-col gap-1">
+        <h1 className="font-display text-on-surface text-2xl font-bold sm:text-3xl">
+          חיבור ליוצרים ומשפיענים
+        </h1>
+        <p className="text-on-surface-variant text-sm">
+          סנן לפי תחום, פלטפורמה, טווח עוקבים ותקציב — והזמן יוצרים ישירות לקמפיין פעיל.
+        </p>
+      </header>
+
+      <MarketplaceBrowser
+        creators={creators}
+        categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+        openCampaigns={openCampaigns.map((c) => ({ id: c.id, title: c.title }))}
+      />
+    </div>
+  );
+}

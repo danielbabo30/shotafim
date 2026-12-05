@@ -7,7 +7,7 @@ import { getAllArticles, getFeaturedArticle } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "משאבים ובלוג",
   description:
-    "תובנות, מדריכים וחדשות על שיווק משפיענים מבוסס תוצאות, ארנקי נאמנות וניהול קמפיינים שקוף — מהצוות של שותפים.",
+    "תובנות, מדריכים וחדשות על שיווק משפיענים מבוסס תוצאות, ארנקי נאמנות וניהול קמפיינים שקוף — מהצוות של BridgeAd.",
 };
 
 export default async function BlogIndexPage() {

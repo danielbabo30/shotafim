@@ -3,6 +3,9 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import type { Media } from "@/payload-types";
 
+/** החלק של רשומת ה-Media שהלוגו צריך (קטן — בטוח להעברה מ-Server ל-Client Component) */
+export type LogoImage = Pick<Media, "url" | "alt" | "width" | "height">;
+
 /**
  * לוגו האתר. אם הוגדר קובץ לוגו ב-CMS — מציג אותו.
  * אחרת — מציג סימן ברירת מחדל + שם האתר.
@@ -12,18 +15,21 @@ export function Logo({
   logo,
   className,
   size = "md",
+  href = "/",
 }: {
   siteName: string;
-  logo: Media | null;
+  logo: LogoImage | null;
   className?: string;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg" | "xl";
+  /** יעד הקישור — באזור האישי: /dashboard */
+  href?: string;
 }) {
-  const h = size === "sm" ? 28 : 36;
+  const h = size === "xl" ? 56 : size === "lg" ? 44 : size === "sm" ? 28 : 36;
   const ratio = logo?.width && logo?.height ? logo.width / logo.height : 4;
 
   return (
     <Link
-      href="/"
+      href={href}
       className={cn("inline-flex items-center gap-2", className)}
       aria-label={siteName}
     >

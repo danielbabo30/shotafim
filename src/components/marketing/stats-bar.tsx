@@ -16,7 +16,7 @@ export function StatsBar({ stats }: { stats: Stat[] }) {
               className="border-outline-variant/40 flex flex-col items-center gap-1 sm:px-8 sm:[&:not(:first-child)]:border-s"
             >
               <dt className="text-primary font-display text-4xl font-bold tracking-tight">
-                {stat.value}
+                <bdi dir="ltr">{stat.value}</bdi>
               </dt>
               <dd className="text-on-surface-variant text-sm font-semibold tracking-wide">
                 {stat.label}

@@ -7,11 +7,10 @@ import type { Homepage } from "@/payload-types";
  */
 
 export const DEFAULT_HOMEPAGE_HERO: Homepage["hero"] = {
-  badge: "רשת פרסום פרימיום",
-  headingLead: "איפה שיוצרים, עסקים ו",
-  headingHighlight: "שטחי פרסום פרימיום",
-  headingTail: "מתחברים",
-  body: "מרקטפלייס בעל ביצועים גבוהים שתוכנן לשותפויות שקופות. הבטיחו את הקמפיינים שלכם עם הגנת ארנק נאמנות מבוססת אבני דרך ואנליטיקת קהל מאומתת.",
+  headingLead: "פרסום שאפשר למדוד. ",
+  headingHighlight: "שותפים שאפשר לסמוך עליהם.",
+  headingTail: "",
+  body: "מקום אחד שבו אתה מוצא יוצרים ושטחי פרסום, סוגר הסכם ברור ורואה מה הקמפיין באמת הביא. בלי ניחושים ובלי מרדף.",
   primaryCta: { label: "אני רוצה לפרסם", href: "/solutions/brands" },
   secondaryCta: { label: "יש לי קהל או שטח", href: "/solutions/creators" },
 };
@@ -22,45 +21,44 @@ export const DEFAULT_HOMEPAGE_STATS: NonNullable<Homepage["stats"]> = [
   { value: "₪50M+", label: "נפח מאובטח בארנק נאמנות" },
 ];
 
-export const DEFAULT_HOMEPAGE_ROLES_HEADING = "תוכנן לכל שותף";
+export const DEFAULT_HOMEPAGE_ROLES_HEADING = "שלושה צדדים. מערכת אחת.";
 export const DEFAULT_HOMEPAGE_ROLES_SUBHEADING =
-  "תהליכי עבודה חלקים המותאמים לתפקיד שלכם באקוסיסטם, עם כלי ניהול מתקדמים.";
+  "לכל תפקיד יש מסלול משלו, וכולם עובדים על אותם נתונים.";
 
 export const DEFAULT_HOMEPAGE_BRAND_CARD: Homepage["brandCard"] = {
   title: "למותגים",
-  body: "גשו לנתוני קהל מאומתים, גלו שטחי פרסום פרימיום, ונהלו קמפיינים מרובים מלוח בקרה מרכזי אחד.",
+  body: "מצא יוצרים ושטחי פרסום לפי נתוני קהל אמיתיים, נהל את כל הקמפיינים במקום אחד, וראה כמה מכירות כל אחד הביא.",
   features: [
     { text: "סינון מתקדם מבוסס AI" },
     { text: "ניהול קמפיינים בכמות גדולה" },
-    { text: "מעקב אחר החזר השקעה (ROI)" },
+    { text: "מעקב מכירות והחזר השקעה" },
     { text: "דוחות מותאמים אישית" },
   ],
-  cta: { label: "גלו כלי מותג", href: "/solutions/brands" },
+  cta: { label: "גלה כלי מותג", href: "/solutions/brands" },
 };
 
 export const DEFAULT_HOMEPAGE_INFLUENCER_CARD: Homepage["influencerCard"] = {
-  badge: "פופולרי",
   title: "למשפיענים",
-  body: "הפיקו רווחים מהקהל שלכם בביטחון. התחברו למותגים בדוקים והבטיחו אבטחת תשלום.",
+  body: "הקהל שלך שווה כסף. קבל הצעות ממותגים אמיתיים, סגור תנאים בכתב, ועבוד בלי לרדוף אחרי תשלום.",
   features: [
     { text: "הצעות מותג מאומתות" },
     { text: "תשלומים מובטחים" },
-    { text: "בונה ערכת מדיה" },
+    { text: "כרטיס ביקור דיגיטלי עם הנתונים שלך" },
   ],
   cta: { label: "קליטת יוצרים", href: "/solutions/creators" },
 };
 
 export const DEFAULT_HOMEPAGE_SPACE_CARD: Homepage["spaceCard"] = {
   title: "לבעלי שטחים",
-  body: "רשמו שלטי חוצות דיגיטליים, משבצות ניוזלטר, או חללים פיזיים. נהלו מלאי והזמנות בצורה חלקה עם מערכת התמחור הדינמית שלנו.",
+  body: "שלט, מסך, ניוזלטר או חלל פיזי? הוסף אותו פעם אחת, קבע מחיר, וקבל הזמנות בלי כפילויות ובלי טלפונים.",
   tags: [{ text: "ניהול מלאי" }, { text: "תמחור דינמי" }],
-  cta: { label: "רשמו שטח", href: "/solutions/ad-spaces" },
+  cta: { label: "רשום שטח", href: "/solutions/ad-spaces" },
 };
 
 export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
-  headingLead: "ארנק נאמנות מאובטח",
-  headingHighlight: "ותהליך עבודה חלק",
-  body: "מערכת ארנק הנאמנות שלנו המבוססת על אבני דרך מבטיחה שכספים מוגנים ומשוחררים רק כאשר תוצרי הביצוע המוסכמים מתקיימים. שקיפות מלאה.",
+  headingLead: "הכסף נשאר מוגן",
+  headingHighlight: "עד שהעבודה נמסרה",
+  body: "ארנק הנאמנות משחרר תשלום רק כשהתוצר המוסכם התקבל ואושר. כל שלב גלוי לשני הצדדים.",
   steps: [
     {
       title: "הסכם והפקדה",
@@ -68,7 +66,7 @@ export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
     },
     {
       title: "מסירת תוכן",
-      body: "היוצר מגיש תוצרי ביצוע לבדיקה מול הבריף. המערכת מודיעה למותג אוטומטית.",
+      body: "היוצר מגיש תוצרי ביצוע לבדיקה מול הקמפיין. המערכת מודיעה למותג אוטומטית.",
     },
     {
       title: "אישור ושחרור",
@@ -80,7 +78,7 @@ export const DEFAULT_HOMEPAGE_ESCROW: Homepage["escrow"] = {
 export const DEFAULT_HOMEPAGE_ARTICLES: Homepage["articles"] = {
   enabled: true,
   heading: "מהבלוג שלנו",
-  subheading: "תובנות, מדריכים וחדשות על שיווק מבוסס תוצאות, ארנקי נאמנות וניהול קמפיינים שקוף.",
+  subheading: "מדריכים קצרים על שיווק מבוסס תוצאות, עבודה עם יוצרים וניהול קמפיינים.",
   ctaLabel: "לכל המאמרים",
   ctaHref: "/resources/blog",
 };

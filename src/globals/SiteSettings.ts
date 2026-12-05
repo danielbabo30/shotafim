@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { publicGlobalAccess } from "@/lib/payload-access";
 import { previewPath } from "@/lib/admin-preview";
 
 /**
@@ -8,9 +9,7 @@ import { previewPath } from "@/lib/admin-preview";
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
   label: { he: "הגדרות אתר" },
-  access: {
-    read: () => true,
-  },
+  access: publicGlobalAccess,
   admin: {
     group: { he: "הגדרות אתר" },
     preview: previewPath("/"),
@@ -28,7 +27,7 @@ export const SiteSettings: GlobalConfig = {
               label: { he: "שם האתר" },
               type: "text",
               required: true,
-              defaultValue: "שותפים",
+              defaultValue: "BridgeAd",
               admin: { description: "משמש לכותרות, meta, וכטקסט חלופי ללוגו" },
             },
             {
@@ -147,19 +146,19 @@ export const SiteSettings: GlobalConfig = {
                   name: "heading",
                   label: { he: "כותרת" },
                   type: "text",
-                  defaultValue: "הצטרפו לניוזלטר",
+                  defaultValue: "הישאר מעודכן",
                 },
                 {
                   name: "text",
                   label: { he: "טקסט" },
                   type: "text",
-                  defaultValue: "עדכונים חודשיים על הזדמנויות וקמפיינים חדשים.",
+                  defaultValue: "מדריכים, תובנות שוק וכלים ליוצרים ומותגים — פעם בחודש, בלי ספאם.",
                 },
                 {
                   name: "placeholder",
                   label: { he: "טקסט בשדה" },
                   type: "text",
-                  defaultValue: "אימייל עסקי",
+                  defaultValue: "name@company.com",
                 },
               ],
             },
@@ -177,7 +176,7 @@ export const SiteSettings: GlobalConfig = {
               name: "copyrightHolder",
               label: { he: "שם בזכויות היוצרים" },
               type: "text",
-              defaultValue: "שותפים",
+              defaultValue: "BridgeAd",
               admin: { description: "יוצג כ: © {שנה} {שם}. כל הזכויות שמורות." },
             },
           ],

@@ -9,7 +9,7 @@ import { getSolutionsCreatorsData } from "@/lib/solutions-creators";
 export const metadata: Metadata = {
   title: "פתרונות ליוצרי תוכן",
   description:
-    "יוצרי תוכן ומשפיענים — התמקדו ביצירה בזמן שהתשלום מובטח מראש בארנק נאמנות. סביבת עבודה מקצועית, חשבוניות אוטומטיות ומשיכת כספים מיידית.",
+    "יוצרי תוכן ומשפיענים — התמקד ביצירה בזמן שהתשלום מובטח מראש בארנק נאמנות. סביבת עבודה מקצועית, חשבוניות אוטומטיות ומשיכת כספים מיידית.",
 };
 
 export default async function SolutionsCreatorsPage() {
